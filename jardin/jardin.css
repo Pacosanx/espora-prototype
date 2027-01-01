@@ -82,5 +82,3 @@ body[data-collection="micelio"] #list-preview::before{display:none}body[data-col
 #inspector footer #open-project:not(.principal){background:var(--espora-relieve-hundido)}
 #inspector footer #open-project:not(.principal):is(:hover,:focus-visible){background:var(--espora-relieve-seleccion)}
 @media(min-width:721px){body[data-collection="setas"][data-list="false"] #inspector{bottom:auto;max-height:calc(100vh - var(--bar) - 80px)}}
-[data-collection=setas] :is(#garden,#list,#micelio+.divider,#close-inspector){display:none}
-#loading[hidden]{display:none}

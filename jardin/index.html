@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-interfaz.css">
   <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/","@sparkjsdev/spark":"../vendor/spark/dist/spark.module.js"}}</script>
 </head>
-<body data-view="list" data-list="true" data-collection="setas">
-  <header class="brandbar"><button id="home" aria-label="Volver a proyectos"><img src="./assets/82a6b.svg" alt="Espora"></button><span class="divider"></span><button id="back" class="close-app" aria-label="Volver a la vista anterior"><img src="./assets/f83b7.svg" alt=""></button></header>
+<body data-view="garden" data-collection="setas">
+  <header class="brandbar"><button id="home" aria-label="Volver al jardín"><img src="./assets/82a6b.svg" alt="Espora"></button><span class="divider"></span><button id="back" class="close-app" aria-label="Volver a la vista anterior"><img src="./assets/f83b7.svg" alt=""></button></header>
   <nav class="toolbar" aria-label="Biblioteca personal">
     <button id="setas" class="active" aria-pressed="true">Setas</button>
     <button id="micelio" aria-pressed="false">Micelio</button>
@@ -20,7 +20,7 @@
     <label class="search"><input id="search" aria-label="Buscar proyectos" placeholder="Buscar…" autocomplete="off"><img src="./assets/575e3.svg" alt=""></label>
     <button id="new-project">+ Nuevo proyecto</button>
   </nav>
-  <main id="viewport" aria-label="Listado de proyectos">
+  <main id="viewport" aria-label="Jardín tridimensional navegable">
     <div id="scene"></div><svg id="leaders" aria-hidden="true"></svg><div id="labels" aria-label="Proyectos del jardín"></div>
     <section id="micelio-gallery" aria-label="Galería de proyectos de micelio" hidden><div id="micelio-cards"></div><p id="gallery-empty" role="status" hidden>No hay proyectos que coincidan con tu búsqueda.</p><button id="gallery-more">Mostrar más</button></section>
     <section id="list-panel" aria-label="Listado de proyectos" hidden>
@@ -36,7 +36,7 @@
       </div>
     </section>
     <div class="camera-help"><span>Arrastrar · orbitar</span><span>Shift + arrastrar · desplazar</span><span>Rueda · acercar</span></div>
-    <div id="loading" role="status" hidden><p></p><progress id="progress" max="6" value="0"></progress></div>
+    <div id="loading" role="status"><p>Preparando el jardín…</p><progress id="progress" max="6" value="0"></progress><small id="load-detail">Cargando la escena de SuperSplat</small></div>
     <p id="no-results" role="status" hidden>No hay proyectos que coincidan con tu búsqueda.</p>
   </main>
   <aside id="inspector" aria-label="Resumen del proyecto" hidden>
@@ -50,7 +50,7 @@
     <p id="sample-note" hidden>Ejemplar de muestra: el recorrido es ilustrativo. No tiene un mapa para abrir ni registros para un reporte.</p>
     <footer><button id="open-project">Abrir mapa</button><button id="report">Generar reporte</button></footer>
   </aside>
-  <footer class="statusbar"><span>Biblioteca personal</span><span>/</span><span id="library-count">14 proyectos</span><span>/</span><button id="crumb-garden">Vista del listado</button><span id="crumb-group-wrap" hidden>/ <button id="crumb-group"></button></span><span id="crumb-item" hidden></span></footer>
+  <footer class="statusbar"><span>Biblioteca personal</span><span>/</span><span id="library-count">36 proyectos</span><span>/</span><button id="crumb-garden">Vista del jardín</button><span id="crumb-group-wrap" hidden>/ <button id="crumb-group"></button></span><span id="crumb-item" hidden></span></footer>
   <dialog id="notice"><form method="dialog"><header><h2 id="notice-title"></h2><button aria-label="Cerrar mensaje">×</button></header><p id="notice-body"></p><button class="notice-ok">Entendido</button></form></dialog>
   <script type="module" src="./jardin.js"></script>
 </body>

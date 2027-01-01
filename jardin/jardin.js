@@ -2,6 +2,7 @@ import {renderProjectMinimap} from './project-minimap.js';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mostrarFallo} from '/espora-prototype/design-system/components/fallo-visor.js';
+import {SparkRenderer,SplatMesh} from '@sparkjsdev/spark';
 
 const $=id=>document.getElementById(id), viewport=$('viewport');
 const groups=[
@@ -25,7 +26,7 @@ const projects=groups.flatMap(instances);
 const speciesNumbers=new Map();
 for(const p of projects){const n=(speciesNumbers.get(p.group.name)||0)+1;speciesNumbers.set(p.group.name,n);p.listName=p.group.name+' '+String(n).padStart(3,'0');}
 const listProjects=[...projects.filter(p=>p.group.id==='chlorophyllum'),...projects.filter(p=>p.group.id==='coprinus'),...projects.filter(p=>p.group.id.startsWith('edodes')), ...projects.filter(p=>p.group.id==='pleurotus')];
-for(const [i,p] of listProjects.entries()){p.listState=['En seguimiento','En seguimiento','Archivado','En seguimiento','En seguimiento','Archivado','Listo','En seguimiento','En seguimiento','Archivado','Listo','Listo'][i];p.records=[1,6,5,4,2,3,8,5,4,3,2,12][i];p.modified=['Hoy · 10:42','Ayer · 18:20','15 sep · 17:11','Hoy · 09:14','Ayer · 16:30','12 sep · 11:04','18 sep · 16:05','18 sep · 09:32','17 sep · 14:48','16 sep · 12:20','15 sep · 10:15','16 Sep · 14:18'][i];}
+for(const [i,p] of listProjects.entries()){p.listState=['En seguimiento','En seguimiento','Archivado','En seguimiento','En seguimiento','Archivado','Listo','En seguimiento','En seguimiento','Archivado','Listo','Listo'][i];p.records=[1,6,5,4,2,3,8,5,4,3,2,12][i];p.modified=['Hoy · 10:42','Ayer · 18:20','15 sep · 17:11','Hoy · 09:14','Ayer · 16:30','12 sep · 11:04','18 sep · 16:05','18 sep · 09:32','17 sep · 14:48','16 sep · 12:20','15 sep · 10:15','16 sep · 14:18'][i];}
 listProjects.unshift({id:'velo-vn07',code:'VN-07',kind:'study',listName:'Velo de novia / VN-07',group:{id:'velo',name:'Phallus indusiatus'},number:'001',listState:'En seguimiento',records:61,modified:'6 oct · V07',route:'Sustrato → huevo → seta',graph:{nodes:[],links:[]},nodes:{fungi:[],environment:[],tools:[]}});
  
 {const p=projects.find(p=>p.group.id==='pleurotus');Object.assign(p,{code:'PO-W-2024',listName:'Cultivo experimental / PO-W-2024',listState:'En seguimiento'});listProjects.splice(listProjects.indexOf(p),1);listProjects.unshift(p);}
@@ -35,13 +36,12 @@ import('../mapa-nodos/velo-project.js').then(({veloResumen})=>{
  p.graph=graph;p.nodes={fungi:de('green'),environment:de('pink'),tools:de('cyan')};
  if(previewProject===p){renderMicelioNodes(p);buildGraph(p);}
 }).catch(()=>{});
-listProjects.splice(2);
 const recorrido=p=>p.route||(p.group.id==='chlorophyllum'&&p.number!=='001'?'Placa → spawn → seta':'Placa → extracción → spawn → seta');
 for(const p of listProjects)p.route=recorrido(p);
 let previewProject=null,previewManifest=null,previewMesh=null,previewRequest=0;
 const previewCache=new Map();
    
-  const plateAssets=['','po-c-2024-piloto','le-c-2023-piloto','he-w-2022-piloto','gl-c-2025-piloto','cc-w-2024-piloto','pp-c-2023-piloto','pd-c-2025-piloto','po-w-2021-piloto','le-w-2020-piloto','he-c-2024-piloto','gl-w-2019-piloto'];
+  const plateAssets=['89696','po-c-2024-piloto','le-c-2023-piloto','he-w-2022-piloto','gl-c-2025-piloto','cc-w-2024-piloto','pp-c-2023-piloto','pd-c-2025-piloto','po-w-2021-piloto','le-w-2020-piloto','he-c-2024-piloto','gl-w-2019-piloto','f6461','d48f8','89696','e91b2','ff7e2','db71c','5386a','5386a','5386a','5386a','5386a','5386a'];
 const micelioRecords=[
  ['Pleurotus ostreatus','PO-W-2024',29,'En seguimiento'],
  ['Pleurotus ostreatus','PO-C-2024',24,'Listo'],
@@ -67,7 +67,7 @@ const micelioRecords=[
  ['Grifola frondosa','GF-C-2024',22,'Archivado'],
  ['Trametes versicolor','TV-W-2020',27,'Listo'],
  ['Pleurotus pulmonarius','PP-W-2022',15,'En seguimiento']
-].slice(0,12);
+];
 const inspectorSets=[
  {fungi:[['Placa de Petri','Agar nutritivo'],['Cepa','PO-C-2024'],['Micelio','T2 · Día 24'],['Frente','46 mm']],environment:[['Temperatura','24 °C'],['Humedad','72 %'],['Fotoperíodo','12/12 h']],tools:[['Sensor','30 min'],['Cámara','6 h']]},
  {fungi:[['Placa de Petri','Extracto de malta'],['Cepa','LE-C-2023'],['Micelio','T1 · Día 18']],environment:[['Temperatura','22 °C'],['Humedad','78 %']],tools:[['Termohigrómetro','60 min'],['Balanza','g'],['Cámara','12 h']]},
@@ -113,7 +113,7 @@ function updateCrumbs(){
  $('crumb-group-wrap').hidden=!activeGroup;$('crumb-group').textContent=activeGroup?.name||'';
  $('crumb-item').hidden=!selected;$('crumb-item').textContent=selected?'/ '+(selected.code||projectName(selected).slice(-3)):'';
 }
-function showGarden(){if(collection==='micelio'){showGallery();return;}if(!ready)return;activeGroup=null;selected=null;if(!isList)setList(true);}
+function showGarden(){if(collection==='micelio'){showGallery();return;}if(!ready)return;activeGroup=null;selected=null;$('inspector').hidden=true;document.body.dataset.view='garden';setList(false);moveTo(pose(0));updateCrumbs();makeLabels();}
 function showGroup(g){if(!ready)return;activeGroup=g;selected=null;$('inspector').hidden=true;document.body.dataset.view='group';setList(false);moveTo(groupPose(g));updateCrumbs();makeLabels();}
 function selectProject(p){
  if(!ready)return;activeGroup=p.group;selected=p;setList(false);document.body.dataset.view='detail';
@@ -137,8 +137,8 @@ function back(){if(collection==='micelio'){if(isList)showGallery();else{$('inspe
 function switchCollection(next){
  ++previewRequest;if(previewMesh)previewMesh.visible=false;previewProject=null;collection=next;document.body.dataset.collection=next;activeGroup=null;selected=null;
  for(const kind of ['setas','micelio']){$(kind).classList.toggle('active',kind===next);$(kind).setAttribute('aria-pressed',String(kind===next));}
- $('garden').textContent=next==='micelio'?'Galería':'Jardín 3D';$('home').setAttribute('aria-label',next==='micelio'?'Volver a la galería':'Volver a proyectos');viewport.setAttribute('aria-label',next==='micelio'?'Biblioteca de micelio':'Listado de proyectos');
- $('search').value='';$('status-filter').value='';populateSpecies();if(next==='micelio')showGallery();else{$('inspector').querySelector('.categories').innerHTML=referenceCategoryMarkup;$('graph-content').replaceChildren();buildGraph();$('graph').setAttribute('aria-label','Vista ilustrativa del recorrido de nodos');setList(false);showGarden();}
+ $('garden').textContent=next==='micelio'?'Galería':'Jardín 3D';$('home').setAttribute('aria-label',next==='micelio'?'Volver a la galería':'Volver al jardín');viewport.setAttribute('aria-label',next==='micelio'?'Biblioteca de micelio':'Jardín tridimensional navegable');
+ $('search').value='';$('status-filter').value='';populateSpecies();if(next==='micelio')showGallery();else{$('inspector').querySelector('.categories').innerHTML=referenceCategoryMarkup;$('graph-content').replaceChildren();buildGraph();$('graph').setAttribute('aria-label','Vista ilustrativa del recorrido de nodos');setList(false);document.body.dataset.view='garden';showGarden();}
 }
 function populateSpecies(){const filter=$('species-filter');filter.replaceChildren(new Option('Todas las especies',''));for(const name of new Set(currentProjects().map(p=>p.group.name)))filter.add(new Option(name,name));}
 function showGallery(){setList(false);document.body.dataset.view='gallery';$('micelio-gallery').hidden=false;$('crumb-garden').textContent='Vista de la galería';$('crumb-group-wrap').hidden=true;$('crumb-item').hidden=true;renderGallery();if(micelioSelection)inspectMicelio(micelioSelection);}
@@ -216,7 +216,27 @@ function clearPreview(){++previewRequest;previewProject=null;if(previewMesh)prev
 async function previewProject3D(p){
  if(!isList)return;
  if(p.kind==='micelio'){previewPlate(p);return;}
- if(p.code==='VN-07'||p.code==='PO-W-2024'){const velo=p.code==='VN-07';++previewRequest;previewProject=p;markPreviewRow();if(previewMesh)previewMesh.visible=false;if(velo)renderMicelioNodes(p);else{$('inspector').querySelector('.categories').innerHTML=referenceCategoryMarkup;$('strain').textContent='PO-W-2024 · Pleurotus ostreatus';}$('project-title').textContent=p.listName;buildGraph(p);$('inspector').hidden=false;$('preview-scene').hidden=true;$('plate-preview').hidden=false;ayudaPrevia(true);const img=$('plate-image');$('crumb-garden').textContent='Vista del listado';img.src=velo?'./assets/velo-vn07.jpg':'./assets/po-w-2024-setas.jpg';img.alt=velo?'Velo de novia · modelo V07':'Cultivo experimental / PO-W-2024';img.hidden=false;resetPlate();$('preview-status').hidden=true;return;}
+ if(p.code==='VN-07'){++previewRequest;previewProject=p;markPreviewRow();if(previewMesh)previewMesh.visible=false;renderMicelioNodes(p);$('project-title').textContent=p.listName;buildGraph(p);$('inspector').hidden=false;$('preview-scene').hidden=true;$('plate-preview').hidden=false;ayudaPrevia(true);const img=$('plate-image');$('crumb-garden').textContent='Vista del listado';img.src='./assets/velo-vn07.jpg';img.alt='Velo de novia · modelo V07';img.hidden=false;resetPlate();$('preview-status').hidden=true;return;}
+ $('preview-scene').hidden=false;$('plate-preview').hidden=true;ayudaPrevia(false);
+ if(previewProject?.id===p.id&&previewMesh?.visible){markPreviewRow();return;}
+ const request=++previewRequest;previewProject=p;markPreviewRow();
+ if(previewMesh)previewMesh.visible=false;
+ $('project-title').textContent=p.listName;buildGraph(p);$('strain').textContent=p.group.name;$('inspector').hidden=false;
+ $('preview-status').hidden=false;$('preview-status').textContent='Preparando '+p.listName+'…';
+ $('crumb-garden').textContent='Vista del listado';$('crumb-group-wrap').hidden=true;$('crumb-item').hidden=true;
+ try{
+  previewManifest||=await(await fetch('./data/previews/manifest.json')).json();
+  const info=previewManifest[p.id];
+  if(!previewCache.has(p.id))previewCache.set(p.id,(async()=>{const response=await fetch('./data/'+info.url);if(!response.ok)throw new Error('No se pudo cargar la vista previa');const fileBytes=new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());const mesh=new SplatMesh({fileBytes,fileName:'preview.splat',fileType:'splat'});await mesh.initialized;mesh.visible=false;scene.add(mesh);return mesh;})());
+  const mesh=await previewCache.get(p.id);if(request!==previewRequest||!isList)return;
+  previewMesh=mesh;mesh.visible=true;resize();
+  const base=groupPose(p.group),center=new THREE.Vector3(...info.center),direction=new THREE.Vector3(...base.eye).sub(new THREE.Vector3(...base.target)).normalize();
+  if(p.group.id==='chlorophyllum'){direction.set(.15,.14,-1).normalize();}
+  const fov=42,vertical=THREE.MathUtils.degToRad(fov),horizontal=2*Math.atan(Math.tan(vertical/2)*camera.aspect);
+  const width=Math.hypot(info.size[0],info.size[2]),height=info.size[1],distance=Math.max(height/(2*Math.tan(vertical/2)),width/(2*Math.tan(horizontal/2)))*1.25+Math.min(info.size[0],info.size[2])*.5;
+  camera.position.copy(center).addScaledVector(direction,distance);orbit.target.copy(center);camera.fov=fov;transition=null;orbit.update();camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  $('preview-status').hidden=true;$('list-preview').setAttribute('aria-label','Vista previa 3D de '+p.listName);
+ }catch(error){if(request!==previewRequest||!isList)return;previewCache.delete(p.id);$('preview-status').textContent='No se pudo cargar esta vista previa. Volvé a seleccionar el proyecto.';console.error(error);}
 }
 let plateTransform={x:0,y:0,scale:1},plateDrag=null;
 function transformPlate(){$('plate-image').style.transform=`translate(${plateTransform.x}px,${plateTransform.y}px) scale(${plateTransform.scale})`;}
@@ -234,7 +254,7 @@ function groupTitle(g){
  const names=projects.filter(p=>p.group===g).map(projectName),number=name=>name.slice(g.name.length).trim();
  return names.length===1?names[0]:`${g.name} ${number(names[0])}–${number(names.at(-1))}`;
 }
-function makeLabels(){return;
+function makeLabels(){
  $('labels').replaceChildren();$('leaders').replaceChildren();labels=[];
  const items=selected?[]:activeGroup?instances(activeGroup):groups;
  for(const item of items){
@@ -276,7 +296,77 @@ function positionLabels(){
  }
 }
 function buildGraph(p){renderProjectMinimap(document.getElementById('graph-content'),p&&{...p,route:recorrido(p)});}
-async function start(){ready=true;$('loading').hidden=true;buildGraph();if(collection==='setas')showGarden();}
+async function start(){
+ buildGraph();renderer=new THREE.WebGLRenderer({antialias:false,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x040506,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;$('scene').append(renderer.domElement);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(60,1,.01,100);orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.dampingFactor=.08;orbit.minDistance=.08;orbit.maxDistance=20;orbit.maxPolarAngle=Math.PI*.49;orbit.addEventListener('start',()=>transition=null);
+ const spark=new SparkRenderer({renderer});scene.add(spark);manifest=await(await fetch('./data/manifest.json')).json();
+ const initial=pose(0);camera.position.fromArray(initial.eye);orbit.target.fromArray(initial.target);camera.fov=initial.fov;orbit.update();resize();
+ let done=0;
+  
+ for(const layer of manifest.layers){
+  $('load-detail').textContent=`Preparando escena ${done+1} de ${manifest.layers.length}`;
+  const response=await fetch('./data/'+layer.url);if(!response.ok)throw new Error('No se encontró '+layer.url);
+  const fileBytes=new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const mesh=new SplatMesh({fileBytes,fileName:'layer.splat',fileType:'splat',raycastable:true});await mesh.initialized;mesh.visible=collection==='setas'&&!isList;scene.add(mesh);meshes.push(mesh);$('progress').value=++done;
+ }
+ ready=true;$('loading').hidden=true;makeLabels();if(collection==='setas')updateCrumbs();
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(new Error('Se perdió la conexión gráfica. Podés volver a cargar la escena.'));});
+  
+ const hover={x:0,y:0,targetX:0,targetY:0,dragging:false};
+ const hoverReduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const basePosition=new THREE.Vector3(),baseQuaternion=new THREE.Quaternion(),hoverSphere=new THREE.Spherical();
+ const renderedCamera=camera.clone();
+ let hoverStamp=0;
+ viewport.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||e.buttons||hover.dragging)return;
+  const r=viewport.getBoundingClientRect();
+  hover.targetX=THREE.MathUtils.clamp((e.clientX-r.left)/r.width*2-1,-1,1);
+  hover.targetY=THREE.MathUtils.clamp((e.clientY-r.top)/r.height*2-1,-1,1);
+ });
+ viewport.addEventListener('pointerleave',()=>{hover.targetX=hover.targetY=0;});
+ orbit.addEventListener('start',()=>{hover.dragging=true;hover.targetX=hover.targetY=0;});
+ orbit.addEventListener('end',()=>{hover.dragging=false;});
+ let down=null;
+ renderer.domElement.addEventListener('pointerdown',e=>{down=e.isPrimary&&e.button===0?{x:e.clientX,y:e.clientY,id:e.pointerId,dragged:false}:null;});
+ renderer.domElement.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)down.dragged=true;});
+ renderer.domElement.addEventListener('pointercancel',()=>down=null);
+ renderer.domElement.addEventListener('pointerup',e=>{
+  const gesture=down;down=null;
+  if(!ready||isList||!gesture||gesture.dragged||e.pointerId!==gesture.id||Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>5||e.button!==0)return;
+  const rect=viewport.getBoundingClientRect();mouse.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);
+  ray.setFromCamera(mouse,renderedCamera);
+  const hit=ray.intersectObjects(meshes,false)[0];
+  if(activeGroup){
+   const g=activeGroup;
+   const inside=hit&&(g.region?meshes.indexOf(hit.object)===g.layer&&hit.point.toArray().reduce((sum,v,i)=>sum+((v-g.region.center[i])/g.region.radius[i])**2,0)<=1:instances(g).some(p=>hit.point.distanceTo(new THREE.Vector3(...p.anchor))<(g.id==='chlorophyllum'?.28:.4)));
+   if(!inside){showGarden();return;}
+   if(selected)return;
+  }
+  if(!hit)return;
+  const items=activeGroup?instances(activeGroup):groups;let nearest=null,dist=Infinity;
+  for(const item of items){const d=hit.point.distanceTo(new THREE.Vector3(...item.anchor));if(d<dist){dist=d;nearest=item;}}
+  if(nearest&&(activeGroup||dist<.65)) nearest.group?selectProject(nearest):showGroup(nearest);
+ });
+ let stamp=performance.now(),frames=0;
+ renderer.setAnimationLoop(now=>{
+  if(window.esporaActive===false)return;
+  if(collection==='micelio')return;
+  if(transition){const t=transition.duration?Math.min(1,(now-transition.start)/transition.duration):1,u=t*t*(3-2*t);camera.position.lerpVectors(transition.from,transition.to,u);orbit.target.lerpVectors(transition.fromTarget,transition.toTarget,u);camera.fov=THREE.MathUtils.lerp(transition.fromFov,transition.toFov,u);camera.updateProjectionMatrix();if(t===1)transition=null;}
+  orbit.update();
+  const dt=hoverStamp?Math.min((now-hoverStamp)/1000,.05):0;hoverStamp=now;
+  const hoverEnabled=!hoverReduced.matches&&!hover.dragging&&!transition&&!isList&&!activeGroup;
+  const ease=1-Math.exp(-4*dt);
+  hover.x+=((hoverEnabled?hover.targetX:0)-hover.x)*ease;
+  hover.y+=((hoverEnabled?hover.targetY:0)-hover.y)*ease;
+  basePosition.copy(camera.position);baseQuaternion.copy(camera.quaternion);
+  hoverSphere.setFromVector3(camera.position.sub(orbit.target));
+  hoverSphere.theta+=hover.x*.070;hoverSphere.phi+=hover.y*.036;hoverSphere.makeSafe();
+  camera.position.setFromSpherical(hoverSphere).add(orbit.target);camera.lookAt(orbit.target);
+  camera.updateMatrixWorld(true);renderedCamera.copy(camera);positionLabels();renderer.render(scene,camera);
+  camera.position.copy(basePosition);camera.quaternion.copy(baseQuaternion);camera.updateMatrixWorld(true);
+  if(++frames===120){document.body.dataset.fps=String(Math.round(frames*1000/(now-stamp)));frames=0;stamp=now;}
+ });
+}
 $('home').onclick=showGarden;$('garden').onclick=showGarden;$('setas').onclick=()=>switchCollection('setas');$('back').onclick=back;$('close-inspector').onclick=back;$('crumb-garden').onclick=showGarden;$('crumb-group').onclick=()=>showGroup(activeGroup);
 $('list').onclick=()=>setList(true);$('search').addEventListener('input',()=>{if(collection==='micelio'&&!isList)renderGallery();else makeLabels();if(isList)renderList();});
 $('micelio').onclick=()=>switchCollection('micelio');$('gallery-more').onclick=()=>{galleryLimit+=12;renderGallery();};

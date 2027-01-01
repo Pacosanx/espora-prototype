@@ -90,17 +90,48 @@ export function mountOpening(root, {onEnter, decorative=false, pointerRoot=root}
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x040506,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;
   spark=new SparkRenderer({renderer,autoUpdate:!decorative});scene.add(spark);resize();
-  const tonos=['#e4ddcf','#cfc4b0','#a99c88','#7f7465','#5c5146','#8d8a6a','#b7a582'].map(t=>new THREE.Color().setStyle(t,THREE.LinearSRGBColorSpace));
+  const responses=await Promise.all(['resource_0.ply','instances_0.bin','document.json'].map(async name=>{
+   const r=await fetch(new URL('./assets/'+name,import.meta.url),{signal});
+   if(!r.ok)throw new Error('No se pudo cargar '+name);
+   return name.endsWith('.json')?r.json():r.arrayBuffer();
+  }));
+  if(disposed)return;
+  packed=new PackedSplats({fileBytes:new Uint8Array(responses[0]),fileName:'resource_0.ply',fileType:'ply'});
+  await packed.initialized;if(disposed){packed.dispose();return;}
+  const bin=responses[1],u=new Uint32Array(bin),f=new Float32Array(bin),count=u[2];
+  if(u[0]!==0x4c495353||u[1]!==1||count!==packed.numSplats)throw new Error('Instancias de splats incompatibles');
+  const offset=5+count*2+Math.ceil(count/4), layer=responses[2].splats[0];
+  const world=new THREE.Matrix4().compose(new THREE.Vector3(...layer.position),new THREE.Quaternion(...layer.rotation),new THREE.Vector3(...layer.scale));
+  const transform=new THREE.Matrix4(), rotation=new THREE.Quaternion(), translation=new THREE.Vector3(), size=new THREE.Vector3();
+  const bounds=new THREE.Box3();
+  for(let i=0;i<count;i++){
+    
+   const raw=packed.getSplat(u[5+i]);
+   const s={center:raw.center.clone(),scales:raw.scales.clone(),quaternion:raw.quaternion.clone(),color:raw.color.clone(),opacity:raw.opacity};
+   const palette=u[5+count+i]&65535;
+   transform.fromArray(f,offset+palette*16).premultiply(world);transform.decompose(translation,rotation,size);
+   s.center.applyMatrix4(transform);s.scales.multiply(size);s.quaternion.premultiply(rotation);
+   samples.push(s);bounds.expandByPoint(s.center);
+  }
+  const center=bounds.getCenter(new THREE.Vector3());
+  const radius=Math.max(...samples.map(s=>s.center.distanceTo(center)));
+  for(const s of samples){s.center.sub(center).divideScalar(radius);s.scales.divideScalar(radius);}
+  samples=samples.filter((_,index)=>index%3===0);
+   
+   
   let seed=8317;
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   const fragmentRotation=new THREE.Quaternion();
-  for(let i=0;i<480;i++){
-   const azimuth=random()*Math.PI*2,z=random()*2-1,r=Math.sqrt(1-z*z),radius=.25+Math.cbrt(random())*.85;
-   const s={center:new THREE.Vector3(Math.cos(azimuth)*r,z*.9,Math.sin(azimuth)*r).multiplyScalar(radius),scales:new THREE.Vector3(),quaternion:new THREE.Quaternion(),color:tonos[Math.floor(random()*tonos.length)].clone(),opacity:.9};
-   const size=.022+random()**2*.085;
+  for(const s of samples){
+   const azimuth=random()*Math.PI*2,z=random()*2-1,r=Math.sqrt(1-z*z);
+   const spread=.22+random()*.42;
+   s.center.multiplyScalar(.72).add(new THREE.Vector3(Math.cos(azimuth)*r,z,Math.sin(azimuth)*r).multiplyScalar(spread));
+    
+   const area=Math.sqrt(s.scales.x*s.scales.y+s.scales.y*s.scales.z+s.scales.z*s.scales.x);
+   const size=THREE.MathUtils.clamp(area*1.35,.025,.15);
    s.scales.set(size*(.7+random()*.8),size*(.3+random()*.4),size*.12);
    fragmentRotation.setFromEuler(new THREE.Euler(random()*Math.PI,random()*Math.PI,random()*Math.PI));
-   s.quaternion.copy(fragmentRotation);samples.push(s);
+   s.quaternion.copy(fragmentRotation);
    s.opacity*=.65+random()*.3;
    s.phase=random()*Math.PI*2;
    s.speed=.65+random()*.9;
@@ -109,8 +140,10 @@ export function mountOpening(root, {onEnter, decorative=false, pointerRoot=root}
   }
    
    
+  const source=packed;
   packed=new PackedSplats({maxSplats:samples.length});
   for(const s of samples)packed.pushSplat(s.center,s.scales,s.quaternion,s.opacity,s.color);
+  source.dispose();
   mesh=new SplatMesh({packedSplats:packed,raycastable:false});await mesh.initialized;
   if(disposed){mesh.dispose();return;}
   globe.add(mesh);root.dataset.state='ready';root.dataset.splats=String(samples.length);

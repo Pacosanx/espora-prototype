@@ -28,4 +28,3 @@ body[data-screen=projects] #demo-guide{bottom:56px}
 :root #demo-guide .demo-step{color:var(--espora-relieve-texto-tenue)}
 :root #demo-guide button:not(.primary):hover,:root #demo-guide button:not(.primary):focus-visible{background:var(--espora-relieve-seleccion)}
 :root .map-tag{display:none}
-body[data-screen=projects] #demo-guide{left:auto;right:436px}

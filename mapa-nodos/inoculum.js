@@ -5,7 +5,7 @@ import {INOCULOS} from './base-de-datos/componentes.js';
  
 const profile=type=>({viability:INOCULOS[type].valor.viability,growth:[...INOCULOS[type].valor.growth],origen:INOCULOS[type].origen,fuente:INOCULOS[type].fuente});
 export const inoculumTypes=[
- {type:'Tejido de carpóforo',image:'./assets/inoculum-tissue.svg',status:'Activa',...profile('Tejido de carpóforo')},
+ {type:'Tejido de carpóforo',image:'./assets/figma/6ba07.png',status:'Activa',...profile('Tejido de carpóforo')},
  {type:'Micelio vegetativo',image:'./assets/inoculum-vegetative-mycelium.png',status:'Activa',...profile('Micelio vegetativo')},
  {type:'Esporas',image:'./assets/inoculum-spores.svg',status:'Por germinar',...profile('Esporas')}
 ];

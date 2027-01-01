@@ -19,4 +19,4 @@ This is a design prototype, not a scientific tool. Values combine the author's r
 
 Concept, research, interaction and visual design, and direction by [Pacosanx](https://github.com/Pacosanx).
 
-© 2026 Pacosanx. All rights reserved, except for the third-party components listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+© 2026 Pacosanx. All rights reserved, except for the components and material listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
