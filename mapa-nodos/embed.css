@@ -1,0 +1,9 @@
+html.timeline-embed,html.timeline-embed body{width:100%;height:100%;min-width:0;overflow:hidden}
+html.timeline-embed .app-header,html.timeline-embed #timeline{display:none!important}
+html.timeline-embed #map{position:absolute;inset:0}
+html.timeline-embed #selection-toolbar{top:12px;left:12px;max-width:calc(100% - 24px)}
+html.timeline-embed .minimap{left:12px;bottom:12px}
+html.timeline-embed #node-catalog,html.timeline-embed #module-inspector{top:24px;bottom:24px}
+html.timeline-embed.timeline-expanded .minimap{display:none}
+html.timeline-embed .node.dim{opacity:.2}
+@media(max-width:720px){html.timeline-embed #selection-toolbar{top:12px;left:12px;right:12px}html.timeline-embed .minimap{left:12px;bottom:12px}}

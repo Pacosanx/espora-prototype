@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/espora-prototype/en/translate.js"></script><link rel="stylesheet" href="/espora-prototype/en/demo.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Espora · Mapa de nodos</title>
+  <meta name="description" content="Prototipo de la pantalla Mapa de nodos de Espora, con Placa de Petri seleccionada.">
+  <script>if(new URLSearchParams(location.search).get('embed')==='timeline')document.documentElement.classList.add('timeline-embed')</script>
+  <link rel="icon" href="./assets/figma/3faff.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/espora-prototype/design-system/tokens.css">
+  <link rel="stylesheet" href="/espora-prototype/design-system/components/fields.css">
+  <link rel="stylesheet" href="/espora-prototype/design-system/components/number-control.css">
+  <link rel="stylesheet" href="./mapa.css?v=toolbar-node-menu">
+  <link rel="stylesheet" href="./graph.css">
+  <link rel="stylesheet" href="./contamination.css">
+  <link rel="stylesheet" href="./nuevo.css">
+  <link rel="stylesheet" href="./embed.css">
+  <link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-tokens.css" data-relieve>
+  <link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-interfaz.css" data-relieve>
+  <link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-mapa.css" data-relieve>
+  <script type="module" src="/espora-prototype/design-system/relieve/relieve-arranque.js" data-relieve></script>
+</head>
+<body>
+  <header class="app-header">
+    <button class="brand" aria-label="Volver al encuadre inicial" title="Volver al encuadre inicial"><img src="./assets/figma/3faff.svg" alt="Espora"></button>
+    <span class="divider"></span>
+    <button class="project" data-action="project">Cultivo experimental / PO-W-2024 <img class="dropdown-chevron" src="/espora-prototype/mapa-nodos/assets/figma/8ea22.svg" alt="" style="display:inline-block;vertical-align:middle;transform:rotate(90deg);margin-left:4px;flex-shrink:0"></button>
+    <div class="header-right"><button data-action="report">Reporte <img class="dropdown-chevron" src="/espora-prototype/mapa-nodos/assets/figma/8ea22.svg" alt="" style="display:inline-block;vertical-align:middle;transform:rotate(90deg);margin-left:4px;flex-shrink:0"></button><button class="close-app" aria-label="Cerrar selección"><img src="./assets/figma/f83b7.svg" alt=""></button></div>
+  </header>
+  <main id="map" aria-label="Mapa de nodos" tabindex="0">
+    <div class="grid" aria-hidden="true"></div>
+    <div id="world">
+      <svg id="connections" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+    </div>
+  </main>
+  <nav id="selection-toolbar" aria-label="Herramientas de Placa de Petri">
+    <button class="toolbar-dropdown" data-action="nodes" aria-haspopup="menu" aria-expanded="false">Agregar nodos<span class="chevron" aria-hidden="true"></span></button>
+    <button data-action="modules">Agregar módulos</button><span class="divider"></span>
+    <button class="autocomplete" data-action="autocomplete">Autocompletar <img src="./assets/figma/7b34c.svg" alt=""></button>
+  </nav>
+  <aside id="minimap" class="minimap" aria-label="Minimapa" title="Arrastrar para navegar · Doble clic en el fondo para ver todos los nodos">
+    <svg id="mini-graph" viewBox="0 0 254 160" aria-label="Vista general del cultivo conectado"></svg>
+  </aside>
+  <footer id="timeline" aria-label="Línea de tiempo compartida">
+    <div class="timeline-controls">
+      <button id="play" aria-label="Reproducir línea de tiempo"><img src="./assets/figma/26434.svg" alt=""><span class="pause-icon" aria-hidden="true"></span></button>
+      <button id="add-marker" aria-label="Añadir marcador"><img src="./assets/figma/c42f5.svg" alt=""></button>
+      <button id="instant" aria-label="Editar instante">Día 26, 19:22 h</button>
+    </div>
+    <div class="timeline-main">
+      <div class="timeline-track"><div class="timeline-progress"></div><input id="time" aria-label="Instante de la línea de tiempo" type="range" min="0" max="1" step="any"><div class="time-cursor" aria-hidden="true"><span></span><i></i></div><div id="markers"></div></div>
+      <div class="ticks"><img src="./assets/figma/0e1f7.svg" alt=""></div>
+      <div class="time-labels"><span>Día 01</span><span>Día 08</span><span>Día 15</span><span>Día 22</span><span>Día 29</span></div>
+    </div>
+    <div class="timeline-tools"><button id="zoom-out" aria-label="Alejar línea de tiempo"><img src="./assets/figma/0f6b5.svg" alt=""></button><input id="time-zoom" type="range" min="1" max="5" step="1" value="1" aria-label="Zoom temporal"><button id="zoom-in" aria-label="Acercar línea de tiempo"><img src="./assets/figma/0ea16.svg" alt=""></button><button id="expand" aria-label="Expandir línea de tiempo"><img src="./assets/figma/14e3b.svg" alt=""></button></div>
+  </footer>
+  <section id="popover" class="popover" hidden aria-label="Opciones de selección"></section>
+  <dialog id="detail"><header><h2 id="detail-title"></h2><button aria-label="Cerrar visualizador" id="close-detail">×</button></header><div id="detail-content"></div></dialog>
+  <div id="notice" role="status" hidden></div>
+  <script type="module" src="./nuevo.js"></script>
+</body>
+</html>

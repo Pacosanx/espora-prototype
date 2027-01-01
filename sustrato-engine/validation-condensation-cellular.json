@@ -1,0 +1,25 @@
+{
+  "revision": "noise-warped cellular distribution with fixed spatial seed",
+  "comparison": "isolated bag, fixed camera; RGB mean absolute differences in stage crop",
+  "crop_xyxy": [
+    300,
+    75,
+    810,
+    845
+  ],
+  "initial_to_middle_rgb_difference": 16.55235481262207,
+  "middle_to_late_rgb_difference": 3.2438137531280518,
+  "paused_rgb_difference": 0.0,
+  "return_rgb_difference": 0.0,
+  "toggle_rgb_difference": 18.539661407470703,
+  "representation_rgb_difference": 0.0,
+  "neighbor_candidates_per_fragment": 18,
+  "drop_meshes_added": 0,
+  "wall_clock_animation": false,
+  "browser_console_errors_since_reload": 0,
+  "geometry_and_splats_section_checked": true,
+  "local_fps_with_all_layers_at_frame_180": 60,
+  "performance_scope": "Single local reading while paused; not a full benchmark",
+  "native_material_rendered": "../bolsa-condensacion.png",
+  "native_validation": "../validation-connected-blend.json"
+}

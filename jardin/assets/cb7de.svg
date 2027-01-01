@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="bookmark_stacks">
+<mask id="mask0_0_42" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<rect id="Bounding box" width="24" height="24" fill="#D2DCDC"/>
+</mask>
+<g mask="url(#mask0_0_42)">
+<path id="Vector 132" d="M11.527 13.6607L3.16994 9.01797C3.10136 8.97986 3.10136 8.88123 3.16994 8.84313L11.527 4.20035C11.829 4.03256 12.1962 4.03256 12.4982 4.20035L20.2259 8.49347C20.5688 8.68397 20.5688 9.17713 20.2259 9.36763L12.4982 13.6607C12.1962 13.8285 11.829 13.8285 11.527 13.6607Z" stroke="#D2DCDC" stroke-linecap="round"/>
+<path id="Vector 133" d="M3.0126 11.9305L11.527 16.6607C11.829 16.8285 12.1962 16.8285 12.4982 16.6607L21.0126 11.9305" stroke="#D2DCDC" stroke-linecap="round"/>
+<path id="Vector 134" d="M3.0126 14.9305L11.527 19.6607C11.829 19.8285 12.1962 19.8285 12.4982 19.6607L21.0126 14.9305" stroke="#D2DCDC" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

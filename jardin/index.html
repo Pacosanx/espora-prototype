@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/espora-prototype/en/translate.js"></script><link rel="stylesheet" href="/espora-prototype/en/demo.css"><script src="/espora-prototype/en/demo.js"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Espora · Biblioteca personal</title>
+  <link rel="icon" href="/espora-prototype/mapa-nodos/assets/figma/3faff.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./jardin.css">
+  <link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-tokens.css">
+  <link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-interfaz.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/","@sparkjsdev/spark":"../vendor/spark/dist/spark.module.js"}}</script>
+</head>
+<body data-view="list" data-list="true" data-collection="setas">
+  <header class="brandbar"><button id="home" aria-label="Volver a proyectos"><img src="./assets/82a6b.svg" alt="Espora"></button><span class="divider"></span><button id="back" class="close-app" aria-label="Volver a la vista anterior"><img src="./assets/f83b7.svg" alt=""></button></header>
+  <nav class="toolbar" aria-label="Biblioteca personal">
+    <button id="setas" class="active" aria-pressed="true">Setas</button>
+    <button id="micelio" aria-pressed="false">Micelio</button>
+    <span class="divider"></span>
+    <button id="garden" class="active" aria-pressed="true">Jardín 3D</button><button id="list" aria-pressed="false">Listado</button>
+    <span class="spacer"></span>
+    <label class="search"><input id="search" aria-label="Buscar proyectos" placeholder="Buscar…" autocomplete="off"><img src="./assets/575e3.svg" alt=""></label>
+    <button id="new-project">+ Nuevo proyecto</button>
+  </nav>
+  <main id="viewport" aria-label="Listado de proyectos">
+    <div id="scene"></div><svg id="leaders" aria-hidden="true"></svg><div id="labels" aria-label="Proyectos del jardín"></div>
+    <section id="micelio-gallery" aria-label="Galería de proyectos de micelio" hidden><div id="micelio-cards"></div><p id="gallery-empty" role="status" hidden>No hay proyectos que coincidan con tu búsqueda.</p><button id="gallery-more">Mostrar más</button></section>
+    <section id="list-panel" aria-label="Listado de proyectos" hidden>
+      <div id="list-preview" aria-label="Vista previa tridimensional del proyecto"><div id="preview-scene"></div><div id="plate-preview" hidden><img id="plate-image" alt="" draggable="false"></div><p id="preview-status" role="status" hidden></p><div class="camera-help" id="preview-help"><span>Arrastrar · orbitar</span><span>Shift + arrastrar · desplazar</span><span>Rueda · acercar</span></div></div>
+      <div class="list-content">
+        <div class="list-controls"><p id="list-count">12 proyectos · ordenados por actividad reciente</p><div class="list-filters">
+          <select id="species-filter" aria-label="Filtrar por especie"><option value="">Todas las especies</option></select>
+          <select id="status-filter" aria-label="Filtrar por estado de reporte"><option value="">Todos los estados</option><option>En seguimiento</option><option>Listo</option><option>Archivado</option></select>
+          <select id="list-sort" aria-label="Ordenar proyectos"><option value="recent">Más recientes</option><option value="name">Nombre</option></select>
+        </div></div>
+        <div class="list-columns" aria-hidden="true"><span>PROYECTO</span><span>ESTADO DE REPORTE</span><span>RECORRIDO</span><span>MODIFICADO</span></div>
+        <div id="list-rows" aria-label="Proyectos"></div>
+      </div>
+    </section>
+    <div class="camera-help"><span>Arrastrar · orbitar</span><span>Shift + arrastrar · desplazar</span><span>Rueda · acercar</span></div>
+    <div id="loading" role="status" hidden><p></p><progress id="progress" max="6" value="0"></progress></div>
+    <p id="no-results" role="status" hidden>No hay proyectos que coincidan con tu búsqueda.</p>
+  </main>
+  <aside id="inspector" aria-label="Resumen del proyecto" hidden>
+    <header><h1 id="project-title">Chlorophyllum molybdites 001</h1><button id="close-inspector" aria-label="Cerrar resumen">×</button></header>
+    <div id="graph" role="img" aria-label="Vista ilustrativa del recorrido de nodos"><div id="graph-content"></div><p id="graph-pie" class="mini-pie" aria-hidden="true"></p></div>
+    <section class="categories">
+      <details open><summary><img class="closed" src="./assets/79097.svg" alt=""><img class="opened" src="./assets/a0853.svg" alt="">NODOS FUNGI <span>· &nbsp;3</span></summary><div class="row"><span>Cepa</span><small id="strain">Chlorophyllum molybdites</small></div><div class="row"><span>Setas</span><small>PO–014 · 4 registros</small></div><div class="row"><span>Primordios</span><small>PO–014 · 4 registros</small></div></details>
+      <details><summary><img class="closed" src="./assets/79097.svg" alt=""><img class="opened" src="./assets/a0853.svg" alt="">NODOS AMBIENTE <span>· &nbsp;6</span></summary><p class="placeholder">El contenido de estos nodos todavía no está vinculado al proyecto.</p></details>
+      <details><summary><img class="closed" src="./assets/79097.svg" alt=""><img class="opened" src="./assets/a0853.svg" alt="">NODOS HERRAMIENTA <span>· &nbsp;8</span></summary><p class="placeholder">El contenido de estos nodos todavía no está vinculado al proyecto.</p></details>
+    </section>
+    <p id="sample-note" hidden>Ejemplar de muestra: el recorrido es ilustrativo. No tiene un mapa para abrir ni registros para un reporte.</p>
+    <footer><button id="open-project">Abrir mapa</button><button id="report">Generar reporte</button></footer>
+  </aside>
+  <footer class="statusbar"><span>Biblioteca personal</span><span>/</span><span id="library-count">14 proyectos</span><span>/</span><button id="crumb-garden">Vista del listado</button><span id="crumb-group-wrap" hidden>/ <button id="crumb-group"></button></span><span id="crumb-item" hidden></span></footer>
+  <dialog id="notice"><form method="dialog"><header><h2 id="notice-title"></h2><button aria-label="Cerrar mensaje">×</button></header><p id="notice-body"></p><button class="notice-ok">Entendido</button></form></dialog>
+  <script type="module" src="./jardin.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+#connections{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.graph-link{fill:none;stroke:var(--white);stroke-width:2;stroke-linecap:round}
+.pending-output-link{pointer-events:none}.pending-output-link.fixed{stroke:var(--cyan)}
+.pending-output-point{fill:var(--muted);stroke:var(--canvas);stroke-width:2;pointer-events:none}.pending-output-point.fixed{fill:var(--cyan)}
+.node>.port.output{cursor:grab}.node>.port.output:active{cursor:grabbing}
+.graph-link.reading-link{stroke:var(--pink);stroke-dasharray:1 5}
+.graph-link[data-link="substrate3 primordia"],.graph-link[data-link="substrate3 mushrooms"]{stroke:var(--green)}
+.grid{inset:0;width:auto;height:auto}
+.node-header,.node-title{cursor:grab;user-select:none}
+.node-title:focus,.node-title:focus-visible{outline:none}.node-title:active{background:transparent}
+
+.node-title:focus-visible,.node-title[aria-pressed=true]{background-color:transparent}
+.node-title:focus-visible:not([aria-pressed=true]){text-decoration:underline;text-underline-offset:4px}
+.node.dragging{z-index:3;user-select:none}.node.dragging *{cursor:grabbing!important}
+.node.selected{z-index:2}.node .row input{text-overflow:ellipsis}
+.node input:focus,.node input:focus-visible,.node select:focus,.node select:focus-visible{outline:none}
+#world.simplified .node{display:block;box-sizing:border-box;width:var(--compact-width)!important;height:30px!important;overflow:visible;background:transparent;border:0;border-radius:4px}
+#world.simplified .node-body{display:none!important}
+#world.simplified .node-header{position:relative;left:auto;top:auto;box-sizing:border-box;width:100%;height:30px;padding:4px 8px;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+#world.simplified .node-header>img:first-child{flex:none}
+#world.simplified .node .node-title{flex:1;width:auto;min-width:0;text-align:left;color:var(--white);font-size:12px;font-weight:400;line-height:18px;padding:0}
+#world.simplified .node .more{width:20px;height:20px;flex:none;color:var(--text);font-size:14px;line-height:20px}
+#world.simplified .node>.port{top:11px!important;width:8px;height:8px;z-index:2;border-radius:0}
+#world.simplified .node>.port.input{left:-4px}
+#world.simplified .node>.port.output{left:auto;right:-4px}
+#world.simplified .node.selected .node-header{background:var(--type-dark);border-color:var(--type)}
+.node-icon{width:24px;height:24px;flex:none;object-fit:contain}
+
+.autocomplete:disabled img{opacity:.2}
+.popover.autocomplete-menu{width:max-content;min-width:156px;max-width:260px;padding:8px;border-radius:4px;display:flex;flex-direction:column;gap:4px;box-shadow:none}
+.autocomplete-menu button{font-size:12px;font-weight:400;line-height:18px;padding:3px 8px;min-height:24px;color:var(--white);white-space:nowrap}
+.autocomplete-menu hr{width:calc(100% - 16px);height:1px;background:var(--line);border:0;margin:0 8px;flex:none}
+#minimap{touch-action:none;cursor:grab}#minimap:active{cursor:grabbing}
+#mini-graph{display:block;width:100%;overflow:hidden}
+.mini-link{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.72}.mini-reading{stroke-dasharray:1 2}
+.mini-hit{fill:transparent}.mini-chip{pointer-events:none}.mini-shade,#mini-viewport{pointer-events:none}
+#mini-graph [data-mini]{cursor:pointer;outline:none}
+.graph-column{display:flex;flex-direction:column;gap:8px;min-width:0}
+.graph-row{display:flex;gap:8px;min-width:0}.nodo-en-filas{flex-direction:column}.node .nodo-en-filas>.graph-row>.module[data-module]{flex:1 1 0;min-width:0}
+.graph-properties,.water-properties{justify-content:space-between}
+.graph-tool{justify-content:flex-start;gap:8px;flex:none}
+.graph-tool small{font-size:12px;line-height:18px;margin-top:-4px}
+.graph-tool .tool-preview{height:120px;flex:none;overflow:hidden;position:relative}
+.graph-tool .tool-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.extraction-body .graph-tool .tool-art{left:calc(50% - 35px);top:calc(50% - 100px);transform:none}
+.graph-tool .tool-preview>img:not(.tool-art){position:relative;z-index:1}
+
+.empty-dish,.inoculum-preview,.tool-preview,.graph-photo,.extraction-photo,.contamination-image{mix-blend-mode:normal;background:var(--espora-color-canvas);isolation:isolate}
+.mycelium-preview{mix-blend-mode:normal}
+.mycelium-crop{mix-blend-mode:normal;background:var(--espora-color-canvas);isolation:isolate}
+.mycelium-crop>img,.empty-dish>img,.inoculum-preview .tissue,.tool-preview .tool-art,.graph-photo>img,.extraction-source,.contamination-image>img{mix-blend-mode:lighten}
+.inoculum-preview .inoculum-arrow{display:flex;align-items:center;justify-content:center;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:4px}
+.inoculum-arrow:hover{background:var(--panel)}
+.inoculum-arrow:focus-visible{outline:none;box-shadow:none;background-color:var(--line)}
+.inoculum-preview[data-inoculum-type="Micelio vegetativo"] .tissue{width:calc(100% - 56px);height:100%;object-fit:contain}
+.inoculum-preview[data-inoculum-type="Esporas"] .tissue{width:calc(100% - 56px);height:100%;object-fit:contain}
+.graph-chart{position:relative;flex:1;min-height:0;font:12px/18px var(--espora-font-data);color:var(--muted)}
+.graph-chart>img{position:absolute;left:0;top:0}
+.chart-max{position:absolute;left:0;top:0}.chart-min{position:absolute;left:0;bottom:16px}
+.chart-labels{position:absolute;bottom:0;left:38px;right:30px;display:flex;justify-content:space-between}
+.graph-photo,.extraction-photo{position:relative;overflow:hidden;flex:1;min-height:0;border-radius:4px;background:var(--espora-color-canvas);isolation:isolate}
+.graph-photo>img{position:absolute;object-fit:cover}
+.graph-marker{justify-content:space-between}.graph-marker .marker-shape{height:66px}.square-marker{width:44px;height:44px;border:2px solid var(--green);border-radius:4px}
+.substrate1-body{min-height:182px}.water-retention{width:169px;justify-content:space-between}.water-retention h3{white-space:nowrap}
+.substrate1-body .graph-properties{width:300px}.substrate1-body .row input{width:156px}.substrate1-body .row label{white-space:nowrap;font-size:13px}
+.nutrients-body{flex-direction:column}.nutrients-body .graph-row{min-height:176px}.nutrient-composition,.nutrients-body .graph-properties{width:354px}.nutrients-body .row input{width:192px}.nutrients-body .row label{white-space:nowrap}
+.composition-percent{min-height:84px;gap:4px}.composition-bar{display:flex;gap:2px;height:10px;margin-top:4px}
+.composition-bar span{background:var(--muted)}.composition-bar span:nth-child(2){background:#4e5a5e}.composition-bar span:nth-child(3){background:#3e484b}.composition-bar span:nth-child(4){background:var(--line)}
+.composition-labels{display:flex;justify-content:space-between;font:12px/18px var(--espora-font-data);color:var(--muted)}
+.spawn-body{flex-direction:column}.spawn-body .graph-properties{min-height:208px}.colonization{min-height:140px;justify-content:space-between}.colonization .meter i{width:62.7%}
+.sterilization2-body,.inoculation1-body{min-height:196px}.humidificationSmall-body{min-height:196px}
+.humidificationSmall-body .graph-tool,.sterilization2-body .graph-tool,.inoculation1-body .graph-tool{width:164px}
+.humidificationSmall-body .graph-properties,.sterilization2-body .graph-properties,.inoculation1-body .graph-properties{width:286px}
+.inoculation1-body .graph-tool .tool-art[alt="Pinza estéril"],
+.extraction-body .graph-tool .tool-art[alt="Pinza estéril"],
+.extraction-body .graph-tool .tool-art[alt="Bisturí"]{left:calc(50% - 101px);top:calc(50% - 30px);transform:none}
+.humidification-body{flex-direction:column}.humidification-body>.graph-row{min-height:204px}
+.humidification-body .graph-tool{width:175px}.humidification-body .graph-properties{width:311px}.water-properties{width:312px}.water-use{height:320px}
+.water-use .fields{height:64px;flex:none}.water-chart{height:96px;flex:none}
+.substrate2-body .graph-properties{width:311px;min-height:114px}
+.substrate3-body{flex-direction:column}.substrate-existing>.graph-column{width:300px}.substrate3-body .graph-properties{min-height:146px}.substrate-temperature{min-height:138px;justify-content:space-between}.substrate-temperature .meter i{width:65%}.substrate-temperature .row>span{flex:1;white-space:nowrap}.substrate-temperature .row>output{flex:none;width:auto}
+.substrate-visual{width:304px;min-height:260px}
+
+.node .module[data-tendency=alta]{align-self:stretch}.node .graph-row>.module[data-tendency=ancha]{flex-grow:1;min-width:0}.substrate-photo>img{width:425px;height:282px;left:-108px;top:-29px}
+.fruiting-opening{position:relative;min-height:254px;flex:none;justify-content:flex-start;gap:12px}
+.fruiting-opening .opening-editor{display:grid;grid-template-columns:250px 1fr;gap:16px;min-height:0;align-items:center}
+.fruiting-opening .opening-location{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:18px}
+.fruiting-opening [data-opening-diagram]{width:240px;height:172px;touch-action:none;cursor:crosshair;overflow:visible}
+.fruiting-opening [data-opening-diagram]:focus-visible{outline:none;box-shadow:none;filter:brightness(1.12)}
+.fruiting-opening svg text{fill:var(--muted);font:10px var(--espora-font-data)}
+.fruiting-opening .opening-fields{display:flex;flex-direction:column;gap:16px}.fruiting-opening .opening-fields .row{gap:8px;height:32px;min-height:32px}
+.fruiting-opening .opening-fields label{flex:0 0 98px;font-size:12px}.node .fruiting-opening .row>input[data-opening-control]{flex:0 0 54px;width:54px;height:24px;padding:0 4px;text-align:center;background:var(--canvas);font-size:12px}
+.node .fruiting-opening input[type=range]{appearance:none;flex:1;min-width:40px;width:auto;height:24px;padding:0;border:0;background:transparent;cursor:ew-resize;accent-color:var(--white)}
+.fruiting-opening input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+.fruiting-opening input[type=range]::-webkit-slider-thumb{appearance:none;width:7px;height:16px;border-radius:4px;margin-top:-7px;background:var(--white)}
+.fruiting-opening[data-opening-enabled="false"] [data-opening-diagram]{opacity:.4}.fruiting-opening .row label{min-width:0;line-height:18px}
+.inoculation2-body>.graph-column{width:272px}.inoculation2-body .graph-tool{min-height:196px}.inoculation2-body .graph-properties{min-height:114px}
+.expected-rate{width:436px;min-height:318px}.expected-chart{height:268px;flex:none}
+.extraction-body{flex-direction:column}.extraction-body>.graph-row:first-child{min-height:196px}.extraction-body .graph-tool{width:169px}.extraction-body .graph-properties{width:508px}
+.extraction-bottom{min-height:296px}.extraction-bottom>.graph-column{width:169px}.extraction-success{min-height:144px;justify-content:space-between}.extraction-bottom .graph-marker{min-height:144px}
+.extraction-visual{width:508px;min-height:296px}.extraction-source{position:absolute;width:636.56px;height:626px;left:-105.78px;top:-144px}
+.extraction-photo[data-extraction-preview]{width:100%;text-align:left}
+.extraction-photo[data-extraction-preview]>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.extraction-photo [data-extraction-empty]{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);font:12px/18px var(--espora-font-interface)}
+.extraction-photo [data-extraction-caption]{position:absolute;left:8px;right:8px;bottom:8px;background:#040506df;border-radius:4px;padding:4px 8px;color:var(--text);font:12px/18px var(--espora-font-interface)}
+.extraction-shade{position:absolute;left:-7.05px;top:-17px}.extraction-zone{position:absolute;left:175.12px;top:22px}
+.extraction-marker{position:absolute;font:12px/18px var(--espora-font-data);text-shadow:0 0 1px #08000abf}
+.primordia-body>.graph-column{width:438px}.primordia-properties{min-height:148px;justify-content:space-between}.primordia-success{min-height:120px;justify-content:space-between}
+.primordia-body .graph-row{min-height:144px}.primordia-morphology{width:278px;justify-content:space-between}.primordia-morphology output{width:auto}.primordia-body .graph-marker{width:152px}
+.primordia-visual{width:456px;min-height:428px}.primordia-photo>img{width:1550.491px;height:1029.952px;left:-434.76px;top:-575.92px}
+.primordia-marker{position:absolute;font:12px/18px var(--espora-font-data);color:var(--white)}.primordia-marker i{display:block;width:12px;height:12px;border:2px solid var(--green-dark);border-radius:2px;margin-top:2px}.primordia-marker:first-of-type i{border-color:var(--green)}
+.mushrooms-body>.graph-column{width:300px}.mushroom-properties{min-height:182px;justify-content:space-between}.mushroom-morphology{min-height:150px;justify-content:space-between}.mushroom-morphology output{width:auto}
+.mushroom-visual{width:332px;min-height:340px}.mushroom-photo>img{width:453px;height:301px;left:calc(50% - 29.5px);top:calc(50% - .5px);transform:translate(-50%,-50%)}
+.mushroom-properties output{width:auto;white-space:nowrap}.mushroom-properties .row>span{white-space:nowrap}.substrate1-body .row{position:relative}.substrate1-body label{font-size:var(--espora-type-control-size)!important}
+.substrate1-body label[for=substrate1-2]{font-size:0!important}.substrate1-body .row:nth-child(2)::after,.substrate1-body .row:nth-child(3)::after{position:absolute;right:139px;top:5px;color:var(--line);font:12px/18px var(--espora-font-data);pointer-events:none}.substrate1-body .row:nth-child(2)::after{content:'1'}.substrate1-body .row:nth-child(3)::after{content:'2'}
+.composition-bar{height:8px;gap:1px;margin-top:4px}.composition-bar span{background:var(--muted)!important}
+.composition-bar span:nth-child(2){opacity:.75}.composition-bar span:nth-child(3){opacity:.5}.composition-bar span:nth-child(4){opacity:.25}
+.composition-labels{position:relative;height:20px;color:var(--text)}.composition-labels span{position:absolute;left:0;top:0}
+.composition-labels span:nth-child(2){left:35.09%}.composition-labels span:nth-child(3){left:70.18%}.composition-labels span:nth-child(4){left:auto;right:0;top:4px}.nutrients-body .row input,.nutrients-body .row select{width:156px}
+.number-control button{position:relative;border-radius:0}.number-control button:hover{background:var(--panel)}
+.number-control button img{position:absolute;left:0;top:0}.node .row>input,.node .row>select{font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);text-align:left;padding-left:8px}
+.node .number-control{max-width:100%;align-items:center}.node .row>input[data-field][data-choice-list]{padding-right:28px;background:var(--canvas) url('./assets/figma/7b34c.svg') right 8px center/14px 14px no-repeat}.node .row>input[list]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+.graph-photo.simulation-preview,.graph-photo.substrate-simulation{background:var(--espora-color-canvas);display:grid;place-items:center}
+.simulation-preview>svg{display:block;width:100%;height:100%;min-height:0;overflow:hidden}
+.graph-photo.substrate-simulation>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:none;mix-blend-mode:lighten}
+.graph-photo [data-simulation-status]{color:var(--muted);font:12px/18px var(--espora-font-interface);text-align:center;padding:12px}
+.graph-photo [data-simulation-status][hidden]{display:none}
+.graph-photo.primordium-preview>img{inset:0;width:100%;height:100%;object-fit:contain;transform:none;mix-blend-mode:lighten}
+.simulation-preview>svg{mix-blend-mode:lighten}
+.graph-photo.simulation-preview>img{inset:0;width:100%;height:100%;object-fit:contain;transform:none;mix-blend-mode:lighten}
+.node .row>input[data-field],.node .row>select,.node .row>.number-control{width:168px;flex:0 0 168px;max-width:100%}.node .properties .row>input[data-field],.node .properties .row>select{width:130px;flex-basis:130px}
+.node .mushroom-photo,.node .substrate-simulation{cursor:pointer}.node .mushroom-photo::after,.node .substrate-simulation::after{content:'Click to open';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#04050699;backdrop-filter:blur(2px);color:var(--espora-color-text-emphasis);font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);opacity:0;transition:opacity .15s;pointer-events:none;z-index:2}
+.node .mushroom-photo:hover::after,.node .mushroom-photo:focus-visible::after,.node .substrate-simulation:hover::after,.node .substrate-simulation:focus-visible::after{opacity:1}.node .mycelium-preview[data-preview="mycelium"]::after{content:'Click to open';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#04050699;backdrop-filter:blur(2px);color:var(--espora-color-text-emphasis);font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);opacity:0;transition:opacity .15s;pointer-events:none;z-index:2}.node .mycelium-preview[data-preview="mycelium"]:hover::after,.node .mycelium-preview[data-preview="mycelium"]:focus-visible::after{opacity:1}.node .row>input[type=date][data-field]{background:var(--canvas) url('./assets/figma/7b34c.svg') right 8px center/14px 14px no-repeat;padding-right:28px;color-scheme:dark}
+
+
+.node-chart{display:flex;flex:1;flex-direction:column;gap:6px;min-width:0;min-height:0;margin:0;color:var(--text)}
+.node-chart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex:none;font:400 14px/20px var(--espora-font-interface)}
+.node-chart figcaption output{font:400 12px/18px var(--espora-font-data);white-space:nowrap;color:var(--text)}
+.node-chart svg{display:block;width:100%;flex:1;min-height:0;overflow:visible}
+.node-chart-labels{font:400 12px var(--espora-font-data);fill:var(--muted)}
+.node-chart-grid{fill:none;stroke:var(--line);stroke-width:1}
+.node-chart-guide{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+.node-chart-curve{fill:none;stroke:var(--text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.node-chart-jump{stroke-dasharray:2 4}
+.node-chart-point{fill:var(--chart-accent);stroke:var(--panel);stroke-width:1}
+.node-chart-point.comparison-point{fill:var(--panel);stroke:var(--chart-accent);stroke-width:2}
+.node-chart.water-chart,.node-chart.expected-chart{height:auto;flex:1}
+.growth-rate .node-chart{gap:4px}
+.added-reading-module[data-module="growth-rate"] .node-chart figcaption{flex-wrap:wrap;gap:0}
+
+.graph-photo img[hidden]{display:none}
+.mycelium-crop img[src*="plate-day-"]{position:static!important;width:100%!important;height:100%!important;object-fit:contain;transform:none!important}
+.mycelium-crop[data-live-preview] img{position:static!important;width:100%!important;height:100%!important;object-fit:contain;transform:none!important}
+.spatial-marker[hidden]{display:none}
+.node .tool-preview button[data-tool-step]:hover,.node .tool-preview button[data-tool-step]:active{background:transparent}
+.node .tool-preview button[data-tool-step]:hover>img,.node .tool-preview button[data-tool-step]:active>img{filter:brightness(1.25)}
+.node .tool-preview button[data-tool-step]:focus-visible{outline:none;background:var(--line)}
+.node .tool-preview button[data-tool-step]:focus-visible>img{outline:none;filter:brightness(1.35);transform:scale(1.08)}
+
+
+.node .number-control .espora-number-value{color:var(--white)}
+
+.row.has-field-effect-note{position:relative}.field-effect-note{position:absolute;right:0;top:calc(100% + 4px);z-index:6;max-width:240px;margin:0;padding:4px 8px;border-radius:var(--espora-radius-control);background:var(--panel);color:var(--muted);font-size:12px;line-height:16px;pointer-events:none}.field-effect-note[hidden]{display:none}
+
+
+.graph-link-hit{fill:none;stroke:transparent;stroke-width:14px;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
+.graph-link.link-hover,.graph-link.link-elegida{stroke:var(--cyan)}
+.graph-link.link-retira{animation:link-desvanece 180ms cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
+@keyframes link-desvanece{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.graph-link.link-retira{animation:none;opacity:0}}
+
+
+.node>.port.port-destino{filter:brightness(1.6);scale:1.15}
+.pending-output-link.conecta{stroke:var(--cyan)}
+.inoculum-preview .inoculum-empty{position:absolute;inset:0 28px;display:flex;align-items:center;justify-content:center;text-align:center;font:12px/18px var(--espora-font-interface);color:var(--muted)}.inoculum-preview .inoculum-empty[hidden]{display:none}
+.mycelium-crop[data-pendiente]{position:relative}.mycelium-crop[data-pendiente]>img{opacity:0}.mycelium-crop[data-pendiente]::after{content:attr(data-pendiente);position:absolute;inset:0;display:grid;place-items:center;font:400 12px/18px var(--espora-font-interface);color:var(--espora-relieve-texto-tenue,var(--muted))}
+.node .vista-conjunto{min-height:260px}

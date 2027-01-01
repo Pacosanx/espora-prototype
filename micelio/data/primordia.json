@@ -1,0 +1,13 @@
+{
+  "count": 3072,
+  "frames": 4,
+  "stride": 10,
+  "source": "Espora_Pleurotus_v15_Limpia.blend",
+  "keys": [
+    0.02500000037252903,
+    0.05000000074505806,
+    0.07500000298023224,
+    0.10000000149011612
+  ],
+  "splatsInScene": 9216
+}

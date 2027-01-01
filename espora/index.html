@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/espora-prototype/en/translate.js"></script><link rel="stylesheet" href="/espora-prototype/en/demo.css"><script src="/espora-prototype/en/demo.js"></script><base href="/espora-prototype/linea-tiempo/">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Espora · Interactive prototype</title>
+  <meta name="description" content="Interactive prototype for exploring and simulating mushroom cultivation: node map, shared timeline, 2D mycelium and 3D mushrooms.">
+  <link rel="icon" href="./assets/3faff.svg" type="image/svg+xml">
+  <script type="importmap">{"imports":{"three":"/espora-prototype/vendor/three/build/three.module.js","three/addons/":"/espora-prototype/vendor/three/examples/jsm/","@sparkjsdev/spark":"/espora-prototype/vendor/spark/dist/spark.module.js"}}</script>
+  <link rel="stylesheet" href="./timeline.css">
+<link rel="stylesheet" href="/espora-prototype/espora/app.css">
+<link rel="stylesheet" href="/espora-prototype/espora/opening.css">
+<link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-tokens.css">
+<link rel="stylesheet" href="/espora-prototype/design-system/relieve/relieve-interfaz.css"></head>
+<body class="collapsed is-opening" data-screen="projects" data-project="demo">
+<section id="opening-screen" aria-label="Bienvenida a Espora" data-state="loading">
+  <canvas id="opening-canvas" aria-hidden="true"></canvas>
+  <div class="opening-vignette" aria-hidden="true"></div>
+  <button id="opening-enter" type="button" aria-label="Espora · Entrar al Jardín 3D" aria-describedby="opening-hint"><img src="/espora-prototype/espora/assets/wordmark.svg" alt="Espora" width="803.119" height="492.135" draggable="false"></button>
+  <p id="opening-hint">Clic o Enter para comenzar</p>
+  <p id="opening-status" role="status"></p>
+</section>
+<main id="espora-timeline">
+  <header class="app-header">
+    <button class="brand" data-action="fit" aria-label="Espora · Encuadrar mapa"><img src="./assets/3faff.svg" alt="Espora"></button>
+    <span class="divider"></span><button class="project" data-action="project">Cultivo experimental <img class="dropdown-chevron" src="/espora-prototype/mapa-nodos/assets/figma/8ea22.svg" alt="" style="display:inline-block;vertical-align:middle;transform:rotate(90deg);margin-left:4px;flex-shrink:0"></button>
+    <div class="header-right"><button data-action="report">Reporte <img class="dropdown-chevron" src="/espora-prototype/mapa-nodos/assets/figma/8ea22.svg" alt="" style="display:inline-block;vertical-align:middle;transform:rotate(90deg);margin-left:4px;flex-shrink:0"></button><button class="close" data-action="clear" aria-label="Cerrar selección"><img src="./assets/f83b7.svg" alt=""></button></div>
+  </header>
+  <nav class="map-tools" aria-label="Herramientas del mapa">
+    <button data-action="add">+ Agregar</button><button data-action="undo">Deshacer</button><button data-action="redo">Rehacer</button><span class="spacer"></span>
+    <label class="search"><input id="search" type="search" placeholder="Buscar..." aria-label="Buscar nodo"><img src="./assets/575e3.svg" alt=""></label>
+    <button data-action="view">Vista <img class="dropdown-chevron" src="/espora-prototype/mapa-nodos/assets/figma/8ea22.svg" alt="" style="display:inline-block;vertical-align:middle;transform:rotate(90deg);margin-left:4px;flex-shrink:0"></button><button data-action="simplified">Simplificado</button><button data-action="fit">Encuadrar <img class="dropdown-chevron" src="/espora-prototype/mapa-nodos/assets/figma/8ea22.svg" alt="" style="display:inline-block;vertical-align:middle;transform:rotate(90deg);margin-left:4px;flex-shrink:0"></button>
+  </nav>
+  <section id="node-map" aria-label="Mapa del cultivo"><iframe id="node-map-frame" title="Mapa detallado del cultivo" src="../mapa-nodos/?embed=timeline"></iframe></section>
+  <section id="timeline-panel" aria-label="Línea de tiempo expandida">
+    <div class="timebar">
+      <div class="time-controls"><button id="play" aria-label="Reproducir línea de tiempo"><img src="./assets/26434.svg" alt=""><span class="pause-icon" aria-hidden="true"></span></button><button id="add-marker" aria-label="Añadir marcador"><img src="./assets/c42f5.svg" alt=""></button><button id="instant" aria-label="Editar día y hora">Día 56, 12:00 h</button></div>
+      <div class="time-main"><div class="time-track"><div class="time-progress"></div><input id="time" type="range" min="0" max="1" step="any" aria-label="Instante de la línea de tiempo"><div class="cursor" aria-hidden="true"><i></i></div><div id="markers"></div></div><div class="ticks"><div class="ticks-art"><img src="./assets/0e1f7.svg" alt=""></div></div><div class="time-labels"></div></div>
+      <div class="time-tools"><button id="zoom-out" aria-label="Alejar línea de tiempo"><img src="./assets/0f6b5.svg" alt=""></button><input id="zoom" type="range" min="1" max="5" step="1" value="1" aria-label="Zoom temporal"><button id="zoom-in" aria-label="Acercar línea de tiempo"><img src="./assets/0ea16.svg" alt=""></button><button id="collapse" aria-label="Expandir línea de tiempo" aria-expanded="false"><img src="./assets/7996f.svg" alt=""></button></div>
+    </div>
+    <div class="resize-bar" id="resize" role="separator" aria-label="Altura de la línea de tiempo" aria-orientation="horizontal" tabindex="0" aria-valuemin="200" aria-valuemax="800" aria-valuenow="560"><i></i></div>
+    <div id="channels" tabindex="0" aria-label="Parámetros comparados"></div><div class="bottom-bar"></div>
+  </section>
+</main>
+<section id="popover" hidden aria-label="Opciones"></section>
+<dialog id="time-dialog" aria-labelledby="time-dialog-title"><form method="dialog"><h2 id="time-dialog-title">Instante de la línea de tiempo</h2><label>Día<input id="day-input" type="number" min="1" max="60" required></label><label>Hora<input id="hour-input" type="time" required></label><div class="dialog-actions"><button value="cancel" formnovalidate>Cancelar</button><button id="apply-time" value="apply">Aplicar</button></div></form></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="/espora-prototype/espora/app.js"></script></body>
+</html>
+

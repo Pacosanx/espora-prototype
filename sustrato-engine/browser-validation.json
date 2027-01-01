@@ -1,0 +1,23 @@
+{
+  "revision": "v04 layered spawn and parent-timed connected growth",
+  "visual_checks": {
+    "initial_straw_fibers_readable": true,
+    "early_colonization_straw_readable": true,
+    "advanced_colonization": true,
+    "interior_section": true,
+    "geometry_switch_preserves_frame_and_cut": true,
+    "mature_cluster": true,
+    "layered_spawn_visible_at_start": true,
+    "growth_from_spawn_isolated": true,
+    "all_five_layers_can_be_hidden": true,
+    "oriented_section_preserved": true,
+    "wireframe": true,
+    "playback_and_pause": true
+  },
+  "frames_inspected": [1, 100, 180, 240],
+  "console_errors_since_reload": 0,
+  "observed_paused_fps": 60,
+  "observed_playback_fps": 60,
+  "playback_sample": {"frame":188.717,"playing":true,"mode":"splats","all_layers_visible":true},
+  "performance_note": "One rolling local-browser FPS sample during playback; not a full-run or cross-device benchmark."
+}

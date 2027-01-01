@@ -1,0 +1,27 @@
+@import url('../tokens.css');
+input[type=date]{color-scheme:dark}
+ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;pointer-events:none}
+ .espora-calendar{position:fixed;z-index:2147483647;width:280px;padding:12px;background:var(--espora-color-panel);color:var(--espora-color-text-emphasis);border:1px solid var(--espora-color-border);border-radius:8px;box-shadow:0 8px 24px #0006;font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);box-sizing:border-box}
+ .espora-calendar *{box-sizing:border-box}
+ .espora-calendar button{font:inherit;color:inherit;background:transparent;border:0;border-radius:4px;cursor:pointer;padding:0}
+ .espora-calendar-days .today{background:var(--espora-color-canvas);font-weight:600}
+ .espora-calendar button:hover,.espora-calendar button:focus-visible{background:var(--espora-color-border);outline:none;box-shadow:none}
+ .espora-calendar button:disabled{opacity:.3;cursor:default}
+ .espora-calendar-header{display:flex;align-items:center;gap:4px;margin-bottom:12px}
+ .espora-calendar-header h2{flex:1;margin:0;font:600 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface)}
+ .espora-calendar-header button{width:28px;height:28px}
+ .espora-calendar-header .espora-calendar-title{width:auto;height:28px;padding:0 var(--espora-space-small);margin-left:calc(-1 * var(--espora-space-small));font-weight:600;text-transform:none}
+ .espora-calendar-header .espora-calendar-title:disabled{opacity:1;cursor:default;background:transparent}
+ .espora-calendar-header .espora-calendar-title:not(:disabled):after{content:' ▾';color:var(--espora-color-text-muted);font-weight:400}
+ .espora-calendar-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}
+ .espora-calendar-picker button{height:40px;font:400 var(--espora-type-data-size)/var(--espora-type-data-leading) var(--espora-font-data)}
+ .espora-calendar-picker .today{background:var(--espora-color-canvas);font-weight:600}
+ .espora-calendar-picker button[aria-selected=true]{background:var(--espora-color-border);transform:scale(1.04)}
+ .espora-calendar-week,.espora-calendar-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+ .espora-calendar-week{font:400 var(--espora-type-data-size)/var(--espora-type-data-leading) var(--espora-font-data);color:var(--espora-color-text-muted);margin-bottom:4px}
+ .espora-calendar-days button{height:28px;font:400 var(--espora-type-data-size)/var(--espora-type-data-leading) var(--espora-font-data)}
+ .espora-calendar-days .outside-month{color:var(--espora-color-text-muted)}
+ .espora-calendar-days button[aria-selected=true]{background:var(--espora-color-border);outline:none;box-shadow:none;transform:scale(1.08)}
+ .espora-calendar-footer{display:flex;justify-content:space-between;border-top:1px solid var(--espora-color-border);margin-top:12px;padding-top:8px}
+ .espora-calendar-footer button{padding:4px 8px}
+ .node .row>input[type=date][data-field],.espora-date-field{padding-right:28px;background:var(--espora-color-canvas) url('/espora-prototype/mapa-nodos/assets/figma/7b34c.svg') right 8px center/14px 14px no-repeat}

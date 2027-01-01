@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "descripcion": "Lista de archivos de la base. Al agregar una cepa, crear su JSON en cepas/ y sumarlo acá (el navegador no puede listar carpetas). `node validar-base.mjs` revisa que todo esté consistente.",
+  "por_defecto": "po-w-2024",
+  "cepas": ["po-w-2024", "pleurotus-ostreatus-referencia", "lentinula-edodes-referencia", "hericium-erinaceus-referencia", "phallus-indusiatus-referencia"]
+}
+

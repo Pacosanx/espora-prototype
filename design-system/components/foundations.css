@@ -1,0 +1,13 @@
+@font-face{font-family:'Source Sans 3';src:url('/espora-prototype/assets/fonts/SourceSans3.ttf') format('truetype');font-weight:200 900;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/espora-prototype/assets/fonts/IBMPlexMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}:root{--ui-font:var(--espora-font-interface);--ui-mono:var(--espora-font-data);--ui-label:var(--espora-type-control-size);--ui-leading:var(--espora-type-control-leading);--ui-margin:var(--espora-space-workspace);--ui-gap:var(--espora-space-content);--ui-panel-padding:var(--espora-inspector-padding);--ui-inspector:var(--espora-inspector-width);--ui-border:var(--espora-color-border);--ui-muted:var(--espora-color-text-muted);--ui-text:var(--espora-color-text);--ui-panel:var(--espora-color-panel);--ui-canvas:var(--espora-color-canvas);--ui-radius:var(--espora-radius-panel);font-family:var(--ui-font);font-size:var(--espora-type-control-size);line-height:20px}
+body,button,input,select,textarea{font-family:var(--ui-font)}
+.espora-direction-icon{display:inline-block;width:14px;height:14px;flex:0 0 14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;pointer-events:none}
+.unified-view-navigation>a{display:inline-flex;align-items:center;gap:6px}
+.unified-view-navigation>a>.espora-direction-icon{transform:translateY(1px)}
+body :is(summary,a[href],button:not(:disabled):not([aria-disabled=true])):is(:hover,:focus-visible){color:var(--ui-hover-ink,var(--espora-color-text-emphasis))}
+body .inspector :is(.section,.subsection,.temperature-block,.temperature-distribution,.extraction-config,.extraction-linked)>summary:is(:hover,:focus-visible),body .categories summary:is(:hover,:focus-visible){color:var(--ui-hover-ink,var(--espora-color-text-emphasis))}
+[data-theme=light]{--ui-hover-ink:var(--espora-color-text-on-light-emphasis)}
+body [data-theme=light] :is(summary,a[href],button:not(:disabled)):is(:hover,:focus-visible){color:var(--espora-color-text-on-light-emphasis)}
+.module-origin>img,.module-origin>.module-origin-icon{display:none}
+.module-origin::after,.locate[data-locate]::after{content:'';display:inline-block;width:14px;height:14px;flex:none;background:currentColor;mask:url('/espora-prototype/espora/node-arrow.svg') center/14px 14px no-repeat;vertical-align:middle}
+.module-origin,.locate[data-locate]{display:flex;align-items:center;justify-content:space-between;gap:8px}

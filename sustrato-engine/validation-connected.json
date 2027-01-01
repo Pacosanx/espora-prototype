@@ -1,0 +1,46 @@
+{
+  "checks_passed": true,
+  "anchors": 9000,
+  "origins": 72,
+  "spawn_grains": 1008,
+  "layers": 4,
+  "layer_root_counts": [
+    13,
+    23,
+    16,
+    20
+  ],
+  "root_height_spans": [
+    0.5067096948623657,
+    0.45805132389068604,
+    0.3800506293773651,
+    0.46618950366973877
+  ],
+  "unequal_deposits": true,
+  "connected_segments": 29732,
+  "fine_segments": 11876,
+  "parent_before_child": true,
+  "all_roots_have_visible_grains": true,
+  "reversible": true,
+  "checked_frames": 240,
+  "reference_states": [
+    {
+      "frame": 1,
+      "active": 0
+    },
+    {
+      "frame": 100,
+      "active": 13438
+    },
+    {
+      "frame": 180,
+      "active": 29732
+    },
+    {
+      "frame": 240,
+      "active": 29732
+    }
+  ],
+  "clock": "pow(clamp(time/.75),2.2)",
+  "biological_validation": false
+}

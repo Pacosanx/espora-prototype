@@ -1,0 +1,185 @@
+{
+  "id": "po-w-2024",
+  "tipo": "cepa-propia",
+  "identidad": {
+    "especie": "Pleurotus ostreatus",
+    "cepa": "PO-W-2024",
+    "origen": "Silvestre",
+    "sitio": "Patagonia, AR",
+    "fecha": "14.03.2024"
+  },
+  "nota": "Cepa propia (aislamiento silvestre) y ejemplo base del prototipo. Todos sus parámetros son SIMULADOS (plausibles para un P. ostreatus patagónico, algo adaptado al frío): no se midieron. Las referencias coinciden con la cronología de diseño de PO-W-2024. Reemplazar cada dato por una medición (origen «medicion») cuando exista.",
+  "por_defecto": {
+    "origen": "simulado",
+    "confianza": "baja",
+    "fuentes": []
+  },
+  "datos": {
+    "micelio.temperatura.minima": {
+      "valor": 4
+    },
+    "micelio.temperatura.optima": {
+      "valor": 26
+    },
+    "micelio.temperatura.maxima": {
+      "valor": 34
+    },
+    "micelio.temperatura.referencia": {
+      "valor": 24,
+      "nota": "Condición de diseño de PO-W-2024 (Hoa & Wang 2015, PDA a 24 °C)."
+    },
+    "micelio.ph.minimo": {
+      "valor": 3.5
+    },
+    "micelio.ph.optimo": {
+      "valor": 6
+    },
+    "micelio.ph.maximo": {
+      "valor": 9
+    },
+    "micelio.ph.referencia": {
+      "valor": 5.81,
+      "nota": "pH del medio de referencia de PO-W-2024, calculado con medium-model.js a partir de su receta (20 g/L agar-agar, 20 g/L dextrosa, 15 g/L extracto de malta, 2 g/L peptona): 5,81 (se muestra 5,8). Con este valor la velocidad del micelio es exactamente 1 en las condiciones de referencia. Antes 6,2, un valor escrito a mano. La prueba medium-model.test.js verifica que coincidan."
+    },
+    "micelio.humedad.referencia": {
+      "valor": 90
+    },
+    "micelio.co2.referencia": {
+      "valor": 980
+    },
+    "micelio.luz.referencia": {
+      "valor": 0
+    },
+    "micelio.curva.humedad": {
+      "valor": "40:0.3; 60:0.6; 80:0.9; 90:1; 100:0.95"
+    },
+    "micelio.curva.co2": {
+      "valor": "400:1; 1000:0.98; 5000:0.9; 20000:0.7; 50000:0.4"
+    },
+    "micelio.curva.luz": {
+      "valor": "0:1; 500:0.95; 2000:0.85"
+    },
+    "micelio.curva.ph": {
+      "valor": "3.5:0.2; 4.5:0.6; 5.5:0.95; 6.2:1; 7:0.9; 8:0.5; 9:0.15"
+    },
+    "micelio.curva.o2": {
+      "valor": "5:0.1; 10:0.5; 15:0.85; 20.9:1"
+    },
+    "fructificacion.temperatura.minima": {
+      "valor": 8
+    },
+    "fructificacion.temperatura.optima": {
+      "valor": 18
+    },
+    "fructificacion.temperatura.maxima": {
+      "valor": 27
+    },
+    "fructificacion.temperatura.referencia": {
+      "valor": 19,
+      "nota": "Condición de diseño de PO-W-2024."
+    },
+    "fructificacion.humedad.referencia": {
+      "valor": 88
+    },
+    "fructificacion.co2.referencia": {
+      "valor": 980
+    },
+    "fructificacion.luz.referencia": {
+      "valor": 500
+    },
+    "fructificacion.curva.humedad": {
+      "valor": "60:0.2; 75:0.6; 85:0.95; 90:1; 98:1"
+    },
+    "fructificacion.curva.co2": {
+      "valor": "400:1; 800:1; 1500:0.7; 3000:0.35; 5000:0.1"
+    },
+    "fructificacion.curva.luz": {
+      "valor": "0:0.2; 100:0.5; 500:1; 1000:1; 2000:0.9"
+    },
+    "fructificacion.curva.o2": {
+      "valor": "10:0.4; 15:0.8; 20.9:1"
+    },
+    "cultivo.colonizacion.dias": {
+      "valor": "14–21"
+    },
+    "cultivo.primordios.dias": {
+      "valor": "5–10"
+    },
+    "cultivo.sustratos": {
+      "valor": "Paja de cereal"
+    },
+    "cultivo.eficiencia.biologica": {
+      "valor": "50–80"
+    },
+    "morfologia.pie.largo": {
+      "valor": 35,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.pie.grosor": {
+      "valor": 12,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.sombrero.diametro": {
+      "valor": 80,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.setas.por-kg": {
+      "valor": 8,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.sombrero.forma": {
+      "valor": "Ostra",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.co2.pie": {
+      "valor": "400:0.7; 980:1; 2000:1.5; 5000:2.2",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.co2.sombrero": {
+      "valor": "400:1.15; 980:1; 2000:0.7; 5000:0.4",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.luz.sombrero": {
+      "valor": "0:0.5; 200:0.85; 500:1; 1000:1.1; 2000:1.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.humedad.sombrero": {
+      "valor": "60:0.5; 75:0.8; 88:1; 95:1.05",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.temperatura.primordios": {
+      "valor": "8:0.3; 14:0.9; 19:1; 24:0.6; 28:0.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    }
+  }
+}

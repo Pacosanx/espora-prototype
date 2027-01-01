@@ -1,0 +1,20 @@
+@import url('/espora-prototype/design-system/tokens.css');
+html:has(body.is-opening),body.is-opening{min-width:0;overflow:hidden}
+body.is-opening #espora-timeline{visibility:hidden}
+#opening-screen{position:fixed;inset:0;z-index:100;display:block;overflow:hidden;isolation:isolate;background:var(--espora-color-canvas);color:var(--espora-color-text-emphasis);opacity:1;transition:opacity 700ms ease}
+#opening-screen.is-leaving{opacity:0;pointer-events:none}
+#opening-screen::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--espora-color-workspace-grid) 1px,transparent 1px),linear-gradient(90deg,var(--espora-color-workspace-grid) 1px,transparent 1px);background-size:160px 160px;background-position:center;filter:blur(3px);mask-image:radial-gradient(ellipse at center,#0008,transparent 66%);pointer-events:none}
+#opening-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
+#opening-screen[data-state=ready] #opening-canvas{opacity:.52}
+.opening-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 22%,#04050618 48%,#040506b8 80%,var(--espora-color-canvas) 100%)}
+#opening-enter{position:absolute;z-index:2;left:50%;top:50%;bottom:auto;width:403.119px;height:92.135px;transform:translate(-50%,-50%) scale(var(--opening-logo-scale,1));padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;cursor:pointer;transition:opacity 200ms ease;overflow:visible}
+#opening-enter img{position:absolute;left:-200px;top:-200px;max-width:none;pointer-events:none;user-select:none}
+#opening-enter:hover,#opening-enter:focus-visible{transform:translate(-50%,-50%) scale(var(--opening-logo-scale,1));background:transparent;outline:none}
+#opening-enter:focus-visible{outline:none;filter:brightness(1.12)}
+#opening-hint{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;color:var(--espora-relieve-texto-secundario);font:400 12px/18px var(--espora-font-data);letter-spacing:.02em;opacity:0;transition:opacity 350ms ease;pointer-events:none}
+#opening-screen[data-state=ready] #opening-hint,#opening-enter:hover~#opening-hint,#opening-enter:focus-visible~#opening-hint{opacity:1}
+#opening-status{position:absolute;left:24px;right:24px;bottom:24px;text-align:center;margin:0;font:400 12px/18px var(--espora-font-interface);color:#fafafa80;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#opening-screen,#opening-canvas,#opening-hint{transition:none}}
+
+
+

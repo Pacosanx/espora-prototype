@@ -1,0 +1,1 @@
+{"name":"espora-mapa-nodos-prototipo","private":true,"type":"module","scripts":{"start":"node serve.mjs","test":"node --test *.test.js","catalog:doc":"node generate-catalog-doc.mjs"}}

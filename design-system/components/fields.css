@@ -1,0 +1,26 @@
+.inspector input[type=text], .inspector select,
+.espora-text-field, .espora-select, .espora-map-field {
+  box-sizing: border-box;
+  height: var(--espora-control-height);
+  min-height: var(--espora-control-height);
+  min-width: 0;
+  border: var(--espora-border-control-width) solid var(--espora-color-border);
+  border-radius: var(--espora-radius-control);
+  background-color: var(--espora-color-canvas);
+  color: var(--espora-color-text);
+  font: 400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);
+  padding-left: var(--espora-space-content);
+}
+.inspector select, .espora-select {
+  padding: 0 32px 0 var(--espora-space-content);
+  background-position: right 8px center;
+}
+.espora-select {
+  appearance: none;
+  background-image: url('/espora-prototype/mapa-nodos/assets/figma/7b34c.svg');
+  background-size: 14px 14px;
+  background-repeat: no-repeat;
+}
+.espora-text-field { padding-right: var(--espora-space-content); }
+.espora-text-field::placeholder { color: var(--espora-color-placeholder); opacity: 1; }
+.espora-text-field:disabled, .espora-select:disabled { opacity: .4; cursor: default; }

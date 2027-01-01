@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "source_shape": "build_study.py: envelope(t, u, margin=0)",
+  "source_formula_sha256": "def8278b3bb182272d2952a8378339a233ee81badfb9573dab87d95469999f56",
+  "mm_per_unit": 38.05597882074443,
+  "bag_scale": 2.0959556451526242,
+  "filled_body_dimensions_mm": {
+    "width": 191.230217003399,
+    "depth": 163.97408349423105,
+    "height": 255.2436596516736
+  },
+  "volume_liters": 4.766280979416843,
+  "volume_method": "Absolute value of signed tetrahedron sum over a closed parameter mesh; exact top apex and bottom cap.",
+  "convergence": [
+    {
+      "angular_segments": 128,
+      "height_segments": 128,
+      "volume_liters": 4.763315285133402
+    },
+    {
+      "angular_segments": 256,
+      "height_segments": 256,
+      "volume_liters": 4.765892272467926
+    },
+    {
+      "angular_segments": 512,
+      "height_segments": 256,
+      "volume_liters": 4.766280979416843
+    }
+  ],
+  "relative_volume_change_128_to_256": 0.0005410070886062712,
+  "relative_volume_change_256_to_512_angular": 8.156016265048471e-05,
+  "mesh_closed_edges_verified": true,
+  "bbox_liters_comparison_only": 8.003624277092205,
+  "wet_bulk_density_g_per_liter_scenario": [
+    200.0,
+    300.0
+  ],
+  "moisture_fraction_wet_basis_scenario": [
+    0.65,
+    0.7
+  ],
+  "wet_straw_grams_range": [
+    953.2561958833686,
+    1429.8842938250527
+  ],
+  "dry_straw_equivalent_grams_range": [
+    285.9768587650106,
+    500.4595028387684
+  ],
+  "nominal_scenario": {
+    "wet_bulk_density_g_per_liter": 250,
+    "moisture_fraction_wet_basis": 0.675,
+    "wet_straw_grams": 1191.5702448542106,
+    "dry_straw_equivalent_grams": 387.26032957761845
+  },
+  "excluded_from_straw_mass": [
+    "spawn",
+    "plastic bag",
+    "mushrooms"
+  ],
+  "interpretation": "Estimated initial straw loading, not a measured weight. Dry equivalent means dry matter. Wet mass includes retained water after draining. Geometry, chopping and compaction do not by themselves fix the true bulk density. No timeline mass balance is implemented.",
+  "references": [
+    {
+      "title": "Investigation of the production and dietary features of oyster mushrooms for a planned lunar farm",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10173593/",
+      "doi": "10.1016/j.heliyon.2023.e15524",
+      "basis": "Sections 2.2-2.3: wheat straw at 67-70% moisture, experimental initial wet densities 50-600 g/L. The chosen 200-300 g/L interval is a scenario within those tested values, not a density measured for this model or pasteurized bag. Study used sterilized glass vessels."
+    }
+  ]
+}

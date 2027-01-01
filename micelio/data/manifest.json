@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "source": "network_v09.json / Espora_Micelio_v11_Macro.blend",
+  "edges": 790820,
+  "splats": 790820,
+  "stride": 12,
+  "bounds": [
+    -4.3,
+    4.3,
+    -4.3,
+    4.3
+  ],
+  "center": [
+    0,
+    0,
+    0.17
+  ],
+  "duration": 18,
+  "bridges": 4523,
+  "scope": "Full colony with procedural Gaussian plate, clear agar boundary, inoculum and optional exudate",
+  "material": "Approximate translucent ivory and subtle transparent vessel boundaries; no physical refraction",
+  "binding": "Fixed graph edge ID plus constant position along each edge",
+  "growth": "Parent reached first, then tip extends and radius matures",
+  "bridgesApproximation": "Short connecting bridge appears over 0.004 normalized Growth after the source mesh join time"
+}

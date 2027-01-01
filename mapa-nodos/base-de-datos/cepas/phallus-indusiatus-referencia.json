@@ -1,0 +1,227 @@
+{
+  "id": "phallus-indusiatus-referencia",
+  "tipo": "referencia-de-especie",
+  "identidad": {
+    "especie": "Phallus indusiatus",
+    "cepa": "VN-07",
+    "origen": "Literatura",
+    "sitio": "—",
+    "fecha": ""
+  },
+  "nota": "Perfil de referencia de la especie (velo de novia) para el proyecto VN-07. Solo tienen respaldo la temperatura, la humedad, el sustrato y los rangos de tamaño del cuerpo fructífero, y es un respaldo secundario (un artículo de enciclopedia que cita a Yang & Jong 1987 y a Chang & Miles 2004). Lo demás es simulado: valores plausibles para que el prototipo responda completo. Nada fue medido.",
+  "por_defecto": {
+    "origen": "simulado",
+    "confianza": "baja",
+    "fuentes": []
+  },
+  "datos": {
+    "micelio.temperatura.minima": {
+      "valor": 10,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.temperatura.optima": {
+      "valor": 24,
+      "origen": "literatura",
+      "confianza": "baja",
+      "fuentes": [
+        "wikipedia-phallus-indusiatus"
+      ],
+      "nota": "Se cita ~24 °C también para el micelio."
+    },
+    "micelio.temperatura.maxima": {
+      "valor": 34,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.temperatura.referencia": {
+      "valor": 24,
+      "origen": "literatura",
+      "confianza": "baja",
+      "fuentes": [
+        "wikipedia-phallus-indusiatus"
+      ],
+      "nota": "Se cita ~24 °C también para el micelio."
+    },
+    "micelio.ph.minimo": {
+      "valor": 4,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.ph.optimo": {
+      "valor": 5.5,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.ph.maximo": {
+      "valor": 7.5,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.ph.referencia": {
+      "valor": 5.5,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.humedad.referencia": {
+      "valor": 80,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.co2.referencia": {
+      "valor": 2000,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.luz.referencia": {
+      "valor": 0,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.temperatura.minima": {
+      "valor": 16,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.temperatura.optima": {
+      "valor": 24,
+      "origen": "literatura",
+      "confianza": "baja",
+      "fuentes": [
+        "wikipedia-phallus-indusiatus"
+      ],
+      "nota": "Temperatura de cultivo citada para la fructificación: 24 °C."
+    },
+    "fructificacion.temperatura.maxima": {
+      "valor": 32,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.temperatura.referencia": {
+      "valor": 24,
+      "origen": "literatura",
+      "confianza": "baja",
+      "fuentes": [
+        "wikipedia-phallus-indusiatus"
+      ],
+      "nota": "La misma temperatura de cultivo citada."
+    },
+    "fructificacion.humedad.referencia": {
+      "valor": 92,
+      "origen": "literatura",
+      "confianza": "baja",
+      "fuentes": [
+        "wikipedia-phallus-indusiatus"
+      ],
+      "nota": "Se cita 90–95 %; 92 es un valor dentro del rango."
+    },
+    "fructificacion.co2.referencia": {
+      "valor": 800,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.luz.referencia": {
+      "valor": 200,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "cultivo.colonizacion.dias": {
+      "valor": "60–90",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "cultivo.sustratos": {
+      "valor": "Aserrín de bambú con una capa fina de suelo",
+      "origen": "literatura",
+      "confianza": "baja",
+      "fuentes": [
+        "wikipedia-phallus-indusiatus"
+      ],
+      "nota": "Mezcla citada para el cultivo comercial."
+    },
+    "cultivo.eficiencia.biologica": {
+      "valor": "10–20",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.curva.humedad": {
+      "valor": "40:0.3; 60:0.6; 80:1; 90:1; 100:0.95",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "micelio.curva.co2": {
+      "valor": "400:1; 1000:0.98; 5000:0.9; 20000:0.7; 50000:0.4",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.luz": {
+      "valor": "0:1; 500:0.95; 2000:0.85",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.o2": {
+      "valor": "5:0.1; 10:0.5; 15:0.85; 20.9:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.humedad": {
+      "valor": "40:0.35; 60:0.65; 80:0.9; 92:1; 98:1",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.curva.co2": {
+      "valor": "400:1; 800:1; 1500:0.92; 3000:0.75; 5000:0.5",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.curva.luz": {
+      "valor": "0:0.8; 200:1; 800:1; 2000:0.9",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "fructificacion.curva.o2": {
+      "valor": "10:0.4; 15:0.8; 20.9:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.ph": {
+      "valor": "3:0.1; 4:0.5; 5.5:1; 6.5:0.8; 7.5:0.4; 8.5:0.1",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "cultivo.primordios.dias": {
+      "valor": "20–40",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "morfologia.pie.largo": {
+      "valor": 184,
+      "origen": "simulado",
+      "nota": "Longitud del pie del ejemplar modelado VN-07 (modelo 3D, no medición). Se cita un rango de 70 a 250 mm para la especie."
+    },
+    "morfologia.pie.grosor": {
+      "valor": 25,
+      "nota": "Valor simulado; se cita un rango de 15 a 30 mm para la especie."
+    },
+    "morfologia.sombrero.diametro": {
+      "valor": 41,
+      "origen": "simulado",
+      "nota": "Diámetro del sombrero del ejemplar modelado VN-07 (modelo 3D, no medición). Se cita un rango de 15 a 40 mm para la especie."
+    },
+    "morfologia.setas.por-kg": {
+      "valor": 3,
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "morfologia.sombrero.forma": {
+      "valor": "Convexo",
+      "nota": "Aproximación: el sombrero real es cónico y reticulado; la base no tiene esa forma."
+    },
+    "morfologia.curva.co2.pie": {
+      "valor": "400:0.95; 800:1; 2000:1.15; 5000:1.35",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "morfologia.curva.co2.sombrero": {
+      "valor": "400:1; 800:1; 2000:0.9; 5000:0.7",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "morfologia.curva.luz.sombrero": {
+      "valor": "0:0.9; 200:1; 1500:1",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "morfologia.curva.humedad.sombrero": {
+      "valor": "50:0.7; 70:0.85; 92:1; 98:1",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    },
+    "morfologia.curva.temperatura.primordios": {
+      "valor": "16:0.3; 21:0.8; 24:1; 28:0.6; 32:0.1",
+      "nota": "Valor plausible sin fuente; reemplazar por medición."
+    }
+  }
+}

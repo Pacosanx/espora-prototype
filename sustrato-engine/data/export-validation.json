@@ -1,0 +1,19 @@
+{
+  "source_unchanged": true,
+  "native_vertices": 315399,
+  "reduced_vertices": 39437,
+  "reduced_triangles": 75262,
+  "stable_growth_keys": 12,
+  "straw_identities": 9000,
+  "straw_splats": 337680,
+  "total_bytes": 17552198,
+  "straw_fit": {
+    "method": "native surface quad ribbons",
+    "min_per_stem": 28,
+    "max_per_stem": 56,
+    "max_segment_length": 0.066,
+    "sigma_width": 0.38,
+    "sigma_length": 0.36,
+    "sigma_thickness": 0.035
+  }
+}

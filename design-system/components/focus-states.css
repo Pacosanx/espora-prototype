@@ -1,0 +1,8 @@
+.espora-number-control:focus-within,
+.stepper:focus-within,
+.module-number:focus-within,
+.temperature-stepper:focus-within,
+.named-marker-field:focus-within { background-color: var(--espora-color-panel); }
+.inspector .stepper:focus-within,
+.inspector .module-number:focus-within,
+.inspector .temperature-stepper:focus-within { background-color: var(--espora-color-panel); }

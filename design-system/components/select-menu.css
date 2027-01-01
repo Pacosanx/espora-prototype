@@ -1,0 +1,51 @@
+@import url('../tokens.css');
+.espora-select-menu {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  min-width: 156px;
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  background: var(--espora-color-panel);
+  border: var(--espora-border-control-width) solid var(--espora-color-border);
+  border-radius: var(--espora-radius-control);
+  box-shadow: 0 8px 24px #0006;
+  scrollbar-width: thin;
+  scrollbar-color: var(--espora-color-border) var(--espora-color-panel);
+  color: var(--espora-color-text-emphasis);
+  font: 400 var(--espora-type-data-size)/var(--espora-type-data-leading) var(--espora-font-interface);
+}
+.espora-select-menu .espora-option {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 24px;
+  padding: 3px 8px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--espora-radius-control);
+  text-align: left;
+  background: transparent;
+  color: var(--espora-color-text-emphasis);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.espora-select-menu .espora-option + .espora-option { margin-top: 4px; }
+.espora-select-menu .espora-option:is([aria-selected=true], :hover, :focus) {
+  background: var(--espora-color-border);
+  outline: none;
+}
+.espora-select-menu .espora-option:disabled { opacity: .4; cursor: default; }
+.espora-select-menu .espora-option-group {
+  margin: 4px 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--espora-color-border);
+  color: var(--espora-color-text-muted);
+  font: inherit;
+}
+select:has(option[value=""]:checked),
+.espora-select-menu .espora-option[data-placeholder] { color: var(--espora-color-placeholder); }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/espora-prototype/en/translate.js"></script><link rel="stylesheet" href="/espora-prototype/en/demo.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espora | Velo de novia</title><link rel="icon" href="data:,">
+  
+  <script>if(location.protocol!=='file:'){const style=document.createElement('link');style.rel='stylesheet';style.href='./style.css';document.head.append(style);}</script>
+  <script type="importmap">{"imports":{"three":"/espora-prototype/vendor/three/build/three.module.js","three/addons/":"/espora-prototype/vendor/three/examples/jsm/","@sparkjsdev/spark":"/espora-prototype/vendor/spark/dist/spark.module.js"}}</script>
+</head>
+<body>
+  <template id="viewer">
+  <header><div><h1>VELO DE NOVIA</h1><i>Phallus indusiatus</i></div><nav><div class="modes" role="group" aria-label="Representación"><button id="splats" aria-pressed="false">Splats</button><button id="mesh" aria-pressed="true">Geometría</button></div><button id="tools" class="icon" title="Partes y cámara" aria-label="Partes y cámara" aria-expanded="false"><img src="/espora-prototype/assets/figma/eye.svg" alt=""></button></nav></header>
+  <main>
+    <div id="stage" aria-label="Escena 3D de velo de novia"><div id="loading" role="status">Preparando seta...</div></div>
+    <aside class="inspector" hidden>
+      <div class="identity"><span>PARTES Y CAMARA</span></div>
+      <div class="scroll">
+        <section><label class="check"><input id="edges" type="checkbox">Aristas</label></section>
+        <section><h2>VER</h2><div id="parts"></div></section>
+        <section><h2>MEDIDAS</h2><dl><div><dt>Desarrollo</dt><dd id="growth-value">0 %</dd></div><div><dt>Altura total</dt><dd id="height-value">-</dd></div><div><dt>Ancho del velo</dt><dd id="width-value">-</dd></div></dl></section>
+        <section><h2>CAMARA</h2><div class="camera-tools"><button id="front" title="Vista frontal" aria-label="Vista frontal">Frente</button><button id="side" title="Vista lateral" aria-label="Vista lateral">Perfil</button><button id="top" title="Vista superior" aria-label="Vista superior">Superior</button><button id="reset-camera" class="icon" title="Restablecer cámara" aria-label="Restablecer cámara"><img src="/espora-prototype/assets/figma/expand.svg" alt=""></button></div><label class="check"><input id="turntable" type="checkbox">Giro automático</label></section>
+        <section><h2>EXPORTAR</h2><a class="export-link" id="capture" href="#">Imagen PNG</a><a class="export-link" href="./Espora_Velo_de_Novia_v07.blend" download>Blender editable <span>.blend</span></a><a class="export-link" href="./Espora_Velo_de_Novia_v07.glb" download>Secuencia 3D <span>.glb</span></a></section>
+      </div>
+      <div class="inspector-footer"><span>VN-07</span><span id="fps">- FPS</span></div>
+    </aside>
+  </main>
+  <footer class="timeline">
+    <div class="transport"><button id="play" class="icon" title="Reproducir" aria-label="Reproducir"><img src="/espora-prototype/assets/figma/play.svg" alt=""></button><button id="restart" class="icon" title="Volver al inicio" aria-label="Volver al inicio"><img src="/espora-prototype/assets/figma/minus.svg" alt=""></button><output id="time-value">0 %</output><select id="speed" aria-label="Velocidad de reproducción"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></div>
+    <div class="track"><div class="track-line"></div><div id="cursor"><span></span></div><input id="growth" type="range" min="0" max="1000" step="1" value="0" aria-label="Instante del crecimiento"><div class="ticks"><button data-time="0">Huevo</button><button data-time="0.23">Apertura</button><button data-time="0.45">Emergencia</button><button data-time="0.68">Despliegue</button><button data-time="1">Adulto</button></div></div>
+  </footer>
+  <output id="stage-name" class="stage-label">Huevo</output>
+  </template>
+  <script type="module">if(location.protocol!=='file:'){document.body.append(document.getElementById('viewer').content.cloneNode(true));try{await import('./app.js');}catch(error){/* Sin WebGL el renderizador falla al cargar el módulo y la caja quedaba en «Preparando seta...» (ciclo 6). */const caja=document.getElementById('loading');try{(await import('/espora-prototype/design-system/components/fallo-visor.js')).mostrarFallo(caja,error,'la seta');}catch{caja.textContent='No se pudo abrir la seta: '+error.message;}throw error;}if(new URLSearchParams(location.search).get('embed')==='workspace')await import('/espora-prototype/espora/velo-view.js');}</script>
+</body></html>

@@ -1,0 +1,9 @@
+.named-marker-row{display:flex;align-items:center;justify-content:space-between;gap:var(--espora-space-content);height:var(--espora-control-height);margin-top:var(--espora-space-content);font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface)}
+.named-marker-row>label{flex:1;min-width:0;white-space:nowrap}
+.named-marker-field{box-sizing:border-box;width:var(--espora-marker-field-width);height:var(--espora-control-height);display:flex;align-items:center;justify-content:space-between;flex:none;overflow:hidden;border:1px solid var(--espora-color-border);border-radius:var(--espora-radius-control);background:var(--espora-color-canvas)}
+.named-marker-field input,.inspector .named-marker-field input[type=text]{box-sizing:border-box;flex:1;min-width:0;height:26px;min-height:0;padding:0 0 0 12px;border:0;border-radius:0;background:transparent;font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);color:var(--espora-color-text);outline:none}
+.named-marker-field input::placeholder{color:var(--espora-color-text-muted);opacity:1}
+.named-marker-field button{width:32px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:0;background:transparent}
+.named-marker-field button img{width:16.1716px;height:24px}
+.named-marker-field:focus-within,.named-marker-field button:hover{background:var(--espora-color-panel)}
+.named-marker-field button:focus-visible{outline:none;box-shadow:none;background:var(--espora-color-border)}

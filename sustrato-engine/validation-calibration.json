@@ -1,0 +1,23 @@
+{
+  "checks_passed": true,
+  "bag_width_mm": 199.99999999999997,
+  "mm_per_unit": 38.05597882074443,
+  "bag_scale": 2.0959556451526242,
+  "filled_volume_liters": 4.766280979416843,
+  "individuals": 7,
+  "vertices_per_individual": [
+    8163,
+    6534,
+    6306,
+    5475,
+    4991,
+    4624,
+    3344
+  ],
+  "growth_keys": 12,
+  "individuals_preserve_size_max_error_mm": 0.000004536626198380521,
+  "translation_max_error_units": 1.0567058317256794e-7,
+  "triangles_and_splat_bindings_have_single_owner": true,
+  "interior_identities_and_timing_unchanged": true,
+  "section_plane_scales_with_bag": true
+}

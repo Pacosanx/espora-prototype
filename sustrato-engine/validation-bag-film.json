@@ -1,0 +1,10 @@
+{
+  "clear_film_visible_over_straw_from_above": 4.995785714285715,
+  "condensation_visible_over_straw": 14.510702380952381,
+  "foreground_cap_difference_on_off": 0.0,
+  "shader_errors": 0,
+  "geometry_and_splats_checked": true,
+  "cut_checked": true,
+  "toggle_preserves_frame_layers_and_cut": true,
+  "hidden_bag_disables_control_and_retains_selection": true
+}

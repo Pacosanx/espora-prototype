@@ -1,0 +1,42 @@
+{
+  "checks_passed": true,
+  "poses": 5,
+  "attachment_poses": 60,
+  "aperture_diameters_mm": [
+    10,
+    30,
+    100
+  ],
+  "ages_forward_and_backward": 7,
+  "source_keys_unchanged": true,
+  "individual_geometry_unchanged": true,
+  "compact_birth_sites": true,
+  "root_layout_scale": 0.48,
+  "default_root_span_before_mm": [
+    45.656705158773335,
+    49.52434580700471
+  ],
+  "default_root_span_after_mm": [
+    20.35062419688657,
+    23.771685987362257
+  ],
+  "global_vertical_preserved": true,
+  "seven_owner_identities_preserved": true,
+  "native_root_depths_mm": [
+    5.041104352999515,
+    5.514991143342529,
+    6.788797553455385,
+    7.7632351028445505,
+    5.992010942886135,
+    6.847911063574197,
+    6.266445627982446
+  ],
+  "max_attachment_depth_error_mm": 1.4365212129888846e-13,
+  "max_owner_distance_error_mm": 0.00000907771736664488,
+  "max_attached_area_error_units": 3.5968966966134705e-8,
+  "max_attached_binding_error_mm": 0.000008810073839599678,
+  "max_root_radius_mm": 14.016114047412268,
+  "max_distance_error_mm": 0.000008821877484778694,
+  "max_triangle_area_error_units": 3.608666638705179e-8,
+  "max_binding_error_mm": 0.00001054623055109595
+}

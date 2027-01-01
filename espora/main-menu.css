@@ -1,0 +1,29 @@
+@import url('/espora-prototype/design-system/tokens.css');
+dialog.espora-main-menu{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:48px;border:0;border-radius:0;color:var(--espora-color-text);background:transparent;overflow:auto;font-family:var(--espora-font-interface)}
+dialog.espora-main-menu[open]{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+dialog.espora-main-menu::backdrop{background:rgba(4,5,6,.45);backdrop-filter:blur(75px);-webkit-backdrop-filter:blur(75px)}
+dialog.espora-main-menu[data-theme=light]{color:var(--espora-color-text-on-light)}
+dialog.espora-main-menu[data-theme=light]::backdrop{background:rgba(210,220,220,.3)}
+.espora-main-menu .main-menu-logo{display:block;flex:none;width:403.12px;height:92.14px;max-width:100%;object-fit:contain;margin:0}
+.espora-main-menu[data-theme=light] .main-menu-logo{filter:brightness(0)}
+.espora-main-menu .main-menu-bottom{display:flex;justify-content:space-between;align-items:stretch;gap:24px;min-height:160px;flex-shrink:0}
+.espora-main-menu nav{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.espora-main-menu .main-menu-actions{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:32px}
+.espora-main-menu .main-menu-actions nav{align-items:flex-end}
+dialog.espora-main-menu button{display:block;width:auto;height:auto;min-height:28px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:600 20px/28px var(--espora-font-interface);text-align:inherit;cursor:pointer}
+dialog.espora-main-menu button:hover:not(:disabled){text-decoration:none;color:var(--espora-color-text-emphasis);background:transparent}
+dialog.espora-main-menu button:focus-visible{outline:none;box-shadow:none;background-color:var(--espora-color-border)}
+dialog.espora-main-menu button:disabled{opacity:.35;cursor:default}
+dialog.espora-main-menu button[aria-current=page]:disabled{color:var(--espora-color-text-muted);opacity:1}
+@media(max-width:600px){dialog.espora-main-menu{padding:24px}.espora-main-menu .main-menu-bottom{flex-wrap:wrap;gap:40px}.espora-main-menu .main-menu-actions{margin-left:auto}dialog.espora-main-menu button{font-size:18px}}
+@media print{dialog.espora-main-menu{display:none!important}}
+.espora-main-menu .main-menu-splats{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;mask-image:radial-gradient(ellipse at center,var(--espora-legacy-color-000000, #000) 20%,transparent 76%)}
+.espora-main-menu .main-menu-splats canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 600ms ease;filter:blur(20px)}
+.espora-main-menu .main-menu-splats[data-state=ready] canvas{opacity:.38}
+.espora-main-menu[data-theme=light] .main-menu-splats[data-state=ready] canvas{opacity:.3}
+.espora-main-menu .main-menu-logo,.espora-main-menu .main-menu-bottom{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.espora-main-menu .main-menu-splats canvas{transition:none}}
+dialog.espora-main-menu[data-theme=light] button:hover:not(:disabled){color:var(--espora-color-text-on-light-emphasis)}
+
+
+dialog.espora-main-menu[data-theme=light] button:focus-visible:not(:disabled){color:var(--espora-color-text-emphasis)}

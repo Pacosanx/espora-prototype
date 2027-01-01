@@ -1,0 +1,271 @@
+{
+  "id": "pleurotus-ostreatus-referencia",
+  "tipo": "referencia-de-especie",
+  "identidad": {
+    "especie": "Pleurotus ostreatus",
+    "cepa": "Referencia P. ostreatus",
+    "origen": "Literatura",
+    "sitio": "—",
+    "fecha": ""
+  },
+  "nota": "Perfil de referencia de la especie. Revisado el 21/11/2026 contra fuentes (ver fuentes.json): solo los datos con origen «literatura» tienen respaldo; los «estimado» no lo tienen (ningún trabajo hallado da el mínimo ni el máximo de crecimiento ni el rango de pH). Reemplazar por mediciones propias.",
+  "por_defecto": {
+    "origen": "estimado",
+    "confianza": "baja",
+    "fuentes": []
+  },
+  "datos": {
+    "micelio.temperatura.minima": {
+      "valor": 5,
+      "nota": "Sin fuente: Hoa & Wang 2015 probó 16–36 °C y no da mínimo."
+    },
+    "micelio.temperatura.optima": {
+      "valor": 27,
+      "fuentes": [
+        "hoa-wang-2015",
+        "ghavimi-2024"
+      ],
+      "nota": "Óptimo 28 °C (Hoa & Wang 2015) y 25 °C mejor que 20 y 30 °C (Ghavimi). 27 es un punto dentro de ese rango, no un dato publicado."
+    },
+    "micelio.temperatura.maxima": {
+      "valor": 35,
+      "nota": "Sin fuente: ningún trabajo hallado da el máximo."
+    },
+    "micelio.temperatura.referencia": {
+      "valor": 25
+    },
+    "micelio.ph.minimo": {
+      "valor": 4,
+      "nota": "Sin fuente verificada para los extremos de pH."
+    },
+    "micelio.ph.optimo": {
+      "valor": 6,
+      "nota": "Se cita un óptimo cercano a neutro (6–7,5) sin texto completo verificado."
+    },
+    "micelio.ph.maximo": {
+      "valor": 8
+    },
+    "micelio.ph.referencia": {
+      "valor": 6
+    },
+    "micelio.humedad.referencia": {
+      "valor": 90
+    },
+    "micelio.co2.referencia": {
+      "valor": 1000
+    },
+    "micelio.luz.referencia": {
+      "valor": 0,
+      "nota": "Incubación en oscuridad."
+    },
+    "fructificacion.temperatura.minima": {
+      "valor": 8,
+      "nota": "OSU: fructifica desde ~10 °C y hasta 2 °C en variedades de frío; Cornell: la productividad cae bajo 10–13 °C."
+    },
+    "fructificacion.temperatura.optima": {
+      "valor": 17,
+      "origen": "literatura",
+      "fuentes": [
+        "cornell-small-farms"
+      ],
+      "nota": "«Low 60s °F» (~17 °C): mejor calidad y velocidad. Guía genérica."
+    },
+    "fructificacion.temperatura.maxima": {
+      "valor": 25,
+      "origen": "literatura",
+      "fuentes": [
+        "cornell-small-farms",
+        "osu-mycology"
+      ],
+      "nota": "La productividad cae sobre 24 °C (Cornell); algunas variedades llegan a 27 °C (OSU)."
+    },
+    "fructificacion.temperatura.referencia": {
+      "valor": 17
+    },
+    "fructificacion.humedad.referencia": {
+      "valor": 85,
+      "origen": "literatura",
+      "fuentes": [
+        "cornell-small-farms"
+      ],
+      "nota": "Más de 85 % los primeros días; ~80 % cuando ya hay primordios."
+    },
+    "fructificacion.co2.referencia": {
+      "valor": 800,
+      "origen": "literatura",
+      "confianza": "media",
+      "fuentes": [
+        "cornell-small-farms"
+      ],
+      "nota": "«Below 800 ppm for oyster»; el máximo recomendado, no un óptimo."
+    },
+    "fructificacion.luz.referencia": {
+      "valor": 500,
+      "nota": "Sin fuente: Cornell solo da criterio cualitativo."
+    },
+    "cultivo.colonizacion.dias": {
+      "valor": "14–28 (paja)",
+      "origen": "literatura",
+      "fuentes": [
+        "cornell-small-farms"
+      ],
+      "nota": "10–20 días en aserrín."
+    },
+    "cultivo.sustratos": {
+      "valor": "Paja de cereal, aserrín suplementado, pseudotallo de banano",
+      "origen": "literatura",
+      "fuentes": [
+        "cornell-small-farms",
+        "carvalho-2012"
+      ]
+    },
+    "cultivo.eficiencia.biologica": {
+      "valor": "32–62 (pseudotallo de banano)",
+      "origen": "literatura",
+      "fuentes": [
+        "carvalho-2012"
+      ],
+      "nota": "Depende mucho del sustrato; en compost se citan valores cercanos a 100 % (sin verificar)."
+    },
+    "micelio.curva.humedad": {
+      "valor": "40:0.3; 60:0.6; 80:0.9; 90:1; 100:0.95",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.co2": {
+      "valor": "400:1; 1000:0.98; 5000:0.9; 20000:0.7; 50000:0.4",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.luz": {
+      "valor": "0:1; 500:0.95; 2000:0.85",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.o2": {
+      "valor": "5:0.1; 10:0.5; 15:0.85; 20.9:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.humedad": {
+      "valor": "60:0.2; 75:0.6; 85:0.95; 90:1; 98:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.co2": {
+      "valor": "400:1; 800:1; 1500:0.7; 3000:0.35; 5000:0.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.luz": {
+      "valor": "0:0.2; 100:0.5; 500:1; 1000:1; 2000:0.9",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.o2": {
+      "valor": "10:0.4; 15:0.8; 20.9:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.ph": {
+      "valor": "3.5:0.2; 4.5:0.6; 5.5:0.95; 6:1; 7:0.9; 8:0.5; 9:0.15",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "cultivo.primordios.dias": {
+      "valor": "5–10",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Tras el estímulo de baja temperatura y humedad alta."
+    },
+    "morfologia.pie.largo": {
+      "valor": 35,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.pie.grosor": {
+      "valor": 12,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.sombrero.diametro": {
+      "valor": 90,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.setas.por-kg": {
+      "valor": 7,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.sombrero.forma": {
+      "valor": "Ostra",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.co2.pie": {
+      "valor": "400:0.7; 980:1; 2000:1.5; 5000:2.2",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.co2.sombrero": {
+      "valor": "400:1.15; 980:1; 2000:0.7; 5000:0.4",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.luz.sombrero": {
+      "valor": "0:0.5; 200:0.85; 500:1; 1000:1.1; 2000:1.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.humedad.sombrero": {
+      "valor": "60:0.5; 75:0.8; 88:1; 95:1.05",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.temperatura.primordios": {
+      "valor": "8:0.3; 14:0.9; 19:1; 24:0.6; 28:0.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    }
+  }
+}

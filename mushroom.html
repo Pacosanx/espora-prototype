@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/espora-prototype/en/translate.js"></script><link rel="stylesheet" href="/espora-prototype/en/demo.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Espora · Crecimiento 3D</title>
+  <meta name="description" content="Estudio interactivo del crecimiento de Pleurotus ostreatus, con una superficie y splats vinculados a su desarrollo.">
+  <link rel="stylesheet" href="./inspector.css?v=figma-9">
+  <link rel="stylesheet" href="./figma-layout.css?v=figma-15">
+  <link rel="stylesheet" href="./viewer-shell.css?v=3">
+  <link rel="stylesheet" href="./viewer-grid.css">
+  <link rel="stylesheet" href="./viewer-export.css">
+  <link rel="stylesheet" href="./espora/system.css">
+  <link rel="stylesheet" href="./cut-editor.css?v=2">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","@sparkjsdev/spark":"./vendor/spark/dist/spark.module.js"}}</script>
+</head>
+<body>
+  <header class="viewer-app-header">
+    <div class="viewer-header-context">
+      <a class="viewer-brand" href="./mapa-nodos/" aria-label="Espora · Mapa de nodos"><img src="./assets/figma/espora-logo.svg" width="24" height="24" alt=""></a>
+      <div class="viewer-project-context"><span class="viewer-divider" aria-hidden="true"></span><button id="viewer-project" aria-expanded="false" aria-controls="viewer-project-menu">Cultivo experimental / PO-W-2024   ▾</button><span class="viewer-save-state">Guardado</span></div>
+    </div>
+    <div class="viewer-header-actions"><button id="viewer-report" aria-expanded="false" aria-controls="viewer-report-menu">Reporte ▾</button><a class="viewer-close" href="./mapa-nodos/" aria-label="Cerrar visualizador y volver al mapa"><img src="./assets/figma/header-close.svg" width="56" height="56" alt=""></a></div>
+  </header>
+  <div class="viewer-top-windows">
+    <nav class="viewer-navigation" aria-label="Navegación del visualizador"><a href="./mapa-nodos/">← Mapa de nodos</a><span>Visualización de setas</span></nav>
+    <section class="viewer-inputs" aria-label="Inputs y outputs visuales"><div class="viewer-inputs-scroll"><div class="viewer-inputs-content"><h2>Inputs visuales</h2><div class="viewer-node-connection"><a class="viewer-input-node" href="./mapa-nodos/" aria-label="Sustrato 3 · Abrir mapa de nodos"><img class="viewer-node-input" src="./assets/figma/node-port.svg" width="8" height="8" alt=""><span class="viewer-node-box"><span class="viewer-node-name"><img src="./assets/figma/node-type-environment.svg" width="5" height="5" alt="">Sustrato 3</span><span aria-hidden="true">•••</span></span><img class="viewer-node-output" src="./assets/figma/node-port.svg" width="8" height="8" alt=""></a><img src="./assets/figma/input-reading-link.svg" width="14" height="2.0001" alt="Vínculo de lectura"><img src="./assets/figma/input-reading-port.svg" width="8" height="8" alt=""></div></div></div></section>
+  </div>
+  <section id="viewer-project-menu" class="viewer-shell-menu" hidden aria-label="Proyecto actual"><h2>Cultivo experimental</h2><p>PO-W-2024 · Pleurotus ostreatus</p><a href="./mapa-nodos/">Abrir mapa de nodos</a></section>
+  <section id="viewer-report-menu" class="viewer-shell-menu" hidden aria-label="Reporte"><h2>Reporte del cultivo</h2><p>La generación de reportes todavía no está disponible en este prototipo.</p></section>
+  <main id="stage" aria-label="Seta tridimensional navegable"></main>
+  <div class="viewport-footer"><p>Arrastrar · orbitar &nbsp; Shift + arrastrar · desplazar &nbsp; Rueda · acercar</p></div>
+  <div id="loading" role="status"><span>Preparando la seta…</span><progress id="progress" max="44" value="0"></progress></div>
+  <div id="seta-ausente" role="status" hidden><p></p><button type="button">Ir a ese momento</button></div>
+  <div id="viewport-annotations" aria-hidden="true"></div>
+  <div id="pick-hint" hidden>Seleccioná un sector de la seta · Esc para cancelar</div>
+  <div id="inspector-root"></div>
+  <footer id="timeline-root"></footer>
+  <script type="module" src="./viewer-shell.js?v=1"></script>
+  <script type="module" src="./app.js?v=cut-editor-4"></script>
+</body></html>
+

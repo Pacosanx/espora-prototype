@@ -1,0 +1,31 @@
+[data-view="report"],[data-pending="report"],[data-action="report"],#report,#report-open,#viewer-report,#viewer-report-menu,
+#recent-menu button:not([data-project]),a[href$=".blend"],a[href$=".glb"]{display:none!important}
+#opening-hint{opacity:1!important}
+.simplified .node-title{white-space:nowrap}
+.node .mycelium-module .mycelium-preview,.node .empty-module .empty-dish{width:100%}
+.demo-note{display:inline;margin-left:8px;padding:0;font:400 12px/18px var(--espora-font-interface);color:var(--espora-color-text-muted)}
+.toolbar #new-project:disabled{cursor:default;color:var(--espora-color-text-muted);width:auto;white-space:nowrap}
+#inspector footer #open-project:disabled{cursor:default;color:var(--espora-color-text-muted);background:transparent}
+#inspector footer #open-project:not(:disabled),#demo-guide .primary{background:var(--espora-color-fungi);color:var(--espora-color-text-on-light);border-radius:var(--espora-radius-control)}
+#inspector footer #open-project:not(:disabled):hover,#inspector footer #open-project:focus-visible,#demo-guide .primary:hover,#demo-guide .primary:focus-visible{background:var(--espora-color-text-emphasis)}
+.tag.abierto button:first-child::before,.micelio-card.abierto strong::before,.project-row.abierto .project-name::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--espora-color-fungi);vertical-align:middle}
+:root body #workspace-menu{width:max-content;min-width:156px}#workspace-menu button:disabled{opacity:1;color:var(--espora-color-text-muted);cursor:default}
+#demo-guide-open{height:36px;padding:8px 12px;font:600 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);border-radius:var(--espora-radius-control)}
+#demo-guide-open:hover,#demo-guide-open:focus-visible{background:var(--espora-color-border)}
+#demo-guide{position:fixed;z-index:30;bottom:104px;width:320px;max-width:calc(100vw - 48px);padding:24px;box-sizing:border-box;background:var(--espora-color-panel);border:1px solid var(--espora-color-border);border-radius:var(--espora-radius-panel);color:var(--espora-color-text);font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);box-shadow:0 12px 32px #0008}
+#demo-guide[hidden],#demo-guide [hidden],#demo-guide-open[hidden]{display:none}
+#demo-guide[data-lado=derecha]{right:24px}#demo-guide[data-lado=izquierda]{left:24px}
+body[data-screen=projects] #demo-guide{bottom:56px}
+#demo-guide p,#demo-guide h2{margin:0}
+#demo-guide .demo-step{font:400 var(--espora-type-data-size)/var(--espora-type-data-leading) var(--espora-font-data);color:var(--espora-color-text-muted)}
+#demo-guide h2{margin:4px 0 8px;font:600 var(--espora-type-heading-size)/var(--espora-type-heading-leading) var(--espora-font-interface);color:var(--espora-color-text-emphasis)}
+#demo-guide .demo-actions{display:flex;align-items:center;gap:8px;margin-top:16px}#demo-guide .demo-actions span{flex:1}
+#demo-guide button{height:36px;padding:8px 12px;border:0;border-radius:var(--espora-radius-control);font:600 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);cursor:pointer}
+#demo-guide button:not(.primary){background:transparent;color:var(--espora-color-text)}
+#demo-guide button:not(.primary):hover,#demo-guide button:not(.primary):focus-visible{background:var(--espora-color-border)}
+#demo-guide button:focus{outline:none}
+:root #demo-guide{background:var(--espora-relieve-superficie);border-color:transparent}
+:root #demo-guide .demo-step{color:var(--espora-relieve-texto-tenue)}
+:root #demo-guide button:not(.primary):hover,:root #demo-guide button:not(.primary):focus-visible{background:var(--espora-relieve-seleccion)}
+:root .map-tag{display:none}
+body[data-screen=projects] #demo-guide{left:auto;right:436px}

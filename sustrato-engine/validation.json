@@ -1,0 +1,15 @@
+{
+  "checks_passed": true,
+  "source_unchanged": true,
+  "stable_straw_ids": 9000,
+  "straw_splats": 337680,
+  "fungus_keys": 12,
+  "fungus_triangles": 75262,
+  "interpolated_times_checked": 121,
+  "section": {
+    "hidden": 4498,
+    "retained": 4502
+  },
+  "initial_stage_reached_points": 2592,
+  "binary_data_bytes": 18540194
+}

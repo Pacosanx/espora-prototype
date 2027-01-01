@@ -1,0 +1,62 @@
+.espora-number-control {
+  box-sizing: border-box;
+  height: var(--espora-control-height);
+  border: var(--espora-border-control-width) solid var(--espora-color-border);
+  border-radius: var(--espora-radius-control);
+  background: var(--espora-color-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.espora-number-control > button {
+  width: var(--espora-control-button-width);
+  height: calc(var(--espora-control-height) - 2 * var(--espora-border-control-width));
+  flex: none;
+}
+.espora-number-control > button[aria-disabled=true] {
+  opacity: .35;
+  cursor: default;
+}
+.espora-number-control > .espora-number-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: var(--espora-control-unit-gap);
+  color: var(--espora-color-text);
+  font: 400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);
+}
+.espora-number-control .espora-number-value > .espora-number-input {
+  box-sizing: border-box;
+  width: var(--espora-control-number-width);
+  flex: 0 1 var(--espora-control-number-width);
+  min-width: 0;
+  height: calc(var(--espora-control-height) - 2 * var(--espora-border-control-width));
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: right;
+  font: inherit;
+  appearance: textfield;
+}
+.espora-number-input::-webkit-inner-spin-button,
+.espora-number-input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.espora-number-control .espora-number-unit { flex: none; }
+.espora-number-control:focus-within { background-color: var(--espora-color-panel); box-shadow: none; }
+.espora-number-control .espora-number-input:focus-visible { outline: none; }
+.espora-number-control:has(.espora-number-input[aria-invalid=true]) { border: 1px dashed var(--espora-color-text-muted); }
+
+.espora-number-control > [hidden] { display:none; }
+.espora-number-snapshot > input {
+  flex:1; min-width:0; width:auto;
+  height:calc(var(--espora-control-height) - 2 * var(--espora-border-control-width));
+  padding:0; border:0; background:transparent;
+  text-align:center; color:var(--espora-color-text-emphasis);
+  font:400 var(--espora-type-control-size)/var(--espora-type-control-leading) var(--espora-font-interface);
+}

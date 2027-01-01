@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="261" height="174" viewBox="0 0 261 174">
+ <defs>
+  <radialGradient id="body" cx="35%" cy="28%" r="80%"><stop stop-color="#f1f0e9"/><stop offset=".5" stop-color="#c4cbc6"/><stop offset="1" stop-color="#626d6b"/></radialGradient>
+  <g id="spore"><ellipse rx="16" ry="6" fill="url(#body)" stroke="#dae0d9" stroke-opacity=".6" stroke-width=".6"/><path d="M-9-2Q0-5 9-2" fill="none" stroke="#f7f7ef" stroke-opacity=".6" stroke-width=".7"/></g>
+ </defs>
+ <!-- Illustrative thumbnail of a spore sample; not a microscope measurement. -->
+ <g opacity=".45"><use href="#spore" transform="translate(70 48) rotate(-28) scale(.65)"/><use href="#spore" transform="translate(173 40) rotate(38) scale(.7)"/><use href="#spore" transform="translate(190 120) rotate(-40) scale(.55)"/><use href="#spore" transform="translate(62 123) rotate(30) scale(.6)"/></g>
+ <g><use href="#spore" transform="translate(103 51) rotate(24)"/><use href="#spore" transform="translate(142 56) rotate(-35)"/><use href="#spore" transform="translate(181 71) rotate(53)"/><use href="#spore" transform="translate(78 77) rotate(-46)"/><use href="#spore" transform="translate(113 82) rotate(-13)"/><use href="#spore" transform="translate(153 89) rotate(29)"/><use href="#spore" transform="translate(97 113) rotate(52)"/><use href="#spore" transform="translate(133 121) rotate(-28)"/><use href="#spore" transform="translate(164 133) rotate(16) scale(.8)"/></g>
+</svg>

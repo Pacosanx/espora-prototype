@@ -1,0 +1,22 @@
+.cut-action{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:28px;padding:0 12px;font-size:var(--espora-type-control-size)}
+.cut-action img{mix-blend-mode:lighten}
+.cut-action[aria-pressed=true]{background:var(--espora-color-border);color:var(--espora-legacy-color-ffffff, #fff)}
+.cutaway-section .field-row{margin-bottom:4px;min-height:32px}
+.cut-number{display:flex;align-items:center;justify-content:flex-end;gap:4px;width:138px;height:28px;padding:0 12px;background:var(--edit);border:1px solid var(--border);border-radius:4px;flex:none}
+.cut-number input{width:72px;min-width:0;height:26px;text-align:right;padding:0;border:0;background:transparent!important;appearance:textfield}
+.cut-number input::-webkit-inner-spin-button,.cut-number input::-webkit-outer-spin-button{appearance:none;margin:0}
+.cut-number:has(input:disabled){opacity:.5}
+.cutaway-section .slider-row .cut-number{width:100px}
+.cutaway-section .slider-row output{width:52px;text-align:center;font:12px var(--espora-font-data)}
+.cutaway-section .named-marker-row{margin:16px 0}
+.cutaway-section .named-marker-row label{white-space:normal;line-height:18px;overflow:visible}
+.cut-colors{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.cut-colors button{display:grid;place-items:center;padding:0;width:28px;height:28px}
+.cut-colors button[aria-pressed=true]{background:var(--espora-color-border)}
+.cut-colors span{width:10px;height:10px;border-radius:50%}
+.cut-gizmo-handles{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cut-gizmo-handle{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border:0;border-radius:4px;display:grid;place-items:center;pointer-events:auto;touch-action:none;cursor:grab;background:transparent}
+.cut-gizmo-handle .timeline-handle{display:block;pointer-events:none}
+.cut-gizmo-handle:hover,.cut-gizmo-handle:focus-visible{background:transparent;outline:none}
+.cut-gizmo-handle:hover .timeline-handle,.cut-gizmo-handle:focus-visible .timeline-handle,.cut-gizmo-handle:active .timeline-handle{background:var(--espora-color-text-emphasis)}
+.cut-gizmo-handles.dragging .cut-gizmo-handle{cursor:grabbing}

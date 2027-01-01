@@ -1,0 +1,248 @@
+{
+  "id": "lentinula-edodes-referencia",
+  "tipo": "referencia-de-especie",
+  "identidad": {
+    "especie": "Lentinula edodes",
+    "cepa": "Referencia L. edodes",
+    "origen": "Literatura",
+    "sitio": "—",
+    "fecha": ""
+  },
+  "nota": "Perfil de referencia de la especie (shiitake). Revisado el 21/11/2026: solo se pudo leer una fuente primaria (El Sebaaly 2024, bloques de aserrín), que respalda los datos de cultivo. Los cardinales, pH, humedad, CO₂ y luz coinciden en orden de magnitud con guías comerciales sin autor y quedan como «estimado». Hay cepas de frío, media y calor. Reemplazar por mediciones propias.",
+  "por_defecto": {
+    "origen": "estimado",
+    "confianza": "baja",
+    "fuentes": []
+  },
+  "datos": {
+    "micelio.temperatura.minima": {
+      "valor": 5,
+      "nota": "Sin fuente."
+    },
+    "micelio.temperatura.optima": {
+      "valor": 25,
+      "nota": "Se citan 24–25 °C sin referencia completa."
+    },
+    "micelio.temperatura.maxima": {
+      "valor": 32,
+      "nota": "Un fragmento indica que el crecimiento baja sobre 30 °C."
+    },
+    "micelio.temperatura.referencia": {
+      "valor": 24
+    },
+    "micelio.ph.minimo": {
+      "valor": 3.5
+    },
+    "micelio.ph.optimo": {
+      "valor": 5,
+      "nota": "Las fuentes encontradas discrepan (3–3,5 en medio líquido; 4,5–6,5; 6,0)."
+    },
+    "micelio.ph.maximo": {
+      "valor": 7
+    },
+    "micelio.ph.referencia": {
+      "valor": 5
+    },
+    "micelio.humedad.referencia": {
+      "valor": 80
+    },
+    "micelio.co2.referencia": {
+      "valor": 2000
+    },
+    "micelio.luz.referencia": {
+      "valor": 0,
+      "nota": "Incubación en oscuridad hasta el pardeamiento."
+    },
+    "fructificacion.temperatura.minima": {
+      "valor": 8,
+      "nota": "Las guías dan inducción entre 10 y 20 °C."
+    },
+    "fructificacion.temperatura.optima": {
+      "valor": 15
+    },
+    "fructificacion.temperatura.maxima": {
+      "valor": 24
+    },
+    "fructificacion.temperatura.referencia": {
+      "valor": 15
+    },
+    "fructificacion.humedad.referencia": {
+      "valor": 85,
+      "nota": "Guías comerciales: 85–90 %."
+    },
+    "fructificacion.co2.referencia": {
+      "valor": 1000,
+      "nota": "Guías comerciales: menos de 1000 ppm."
+    },
+    "fructificacion.luz.referencia": {
+      "valor": 700,
+      "nota": "Guías comerciales: 500–2000 lx."
+    },
+    "cultivo.colonizacion.dias": {
+      "valor": "60–75",
+      "origen": "literatura",
+      "confianza": "media",
+      "fuentes": [
+        "el-sebaaly-2024"
+      ],
+      "nota": "En bloques de aserrín: capa blanca completa a ~16 días, pardeamiento a ~62 y endurecimiento de la corteza a ~73 días desde la siembra."
+    },
+    "cultivo.sustratos": {
+      "valor": "Aserrín de roble y de eucalipto",
+      "origen": "literatura",
+      "confianza": "media",
+      "fuentes": [
+        "el-sebaaly-2024"
+      ]
+    },
+    "cultivo.eficiencia.biologica": {
+      "valor": "60–74",
+      "origen": "literatura",
+      "confianza": "media",
+      "fuentes": [
+        "el-sebaaly-2024"
+      ],
+      "nota": "59,7 % con roble solo y 74,1 % con la mejor mezcla roble–eucalipto."
+    },
+    "micelio.curva.humedad": {
+      "valor": "40:0.3; 60:0.6; 80:0.9; 90:1; 100:0.95",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.co2": {
+      "valor": "400:1; 1000:0.98; 5000:0.9; 20000:0.7; 50000:0.4",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.luz": {
+      "valor": "0:1; 500:0.95; 2000:0.85",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.o2": {
+      "valor": "5:0.1; 10:0.5; 15:0.85; 20.9:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.humedad": {
+      "valor": "60:0.2; 75:0.6; 85:0.95; 90:1; 98:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.co2": {
+      "valor": "400:1; 800:1; 1500:0.7; 3000:0.35; 5000:0.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.luz": {
+      "valor": "0:0.3; 200:0.7; 700:1; 1500:1; 2500:0.9",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "fructificacion.curva.o2": {
+      "valor": "10:0.4; 15:0.8; 20.9:1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "micelio.curva.ph": {
+      "valor": "3:0.2; 4:0.7; 5:1; 6:0.8; 7:0.4; 8:0.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Curva simulada con forma típica; reemplazar por medición."
+    },
+    "cultivo.primordios.dias": {
+      "valor": "7–14",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Tras el choque de temperatura o la inmersión."
+    },
+    "morfologia.pie.largo": {
+      "valor": 45,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.pie.grosor": {
+      "valor": 14,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.sombrero.diametro": {
+      "valor": 70,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.setas.por-kg": {
+      "valor": 10,
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.sombrero.forma": {
+      "valor": "Convexo",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.co2.pie": {
+      "valor": "400:0.8; 1000:1; 2500:1.4; 5000:1.8",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.co2.sombrero": {
+      "valor": "400:1.1; 1000:1; 2500:0.8; 5000:0.55",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.luz.sombrero": {
+      "valor": "0:0.6; 300:0.9; 700:1; 1500:1.05",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.humedad.sombrero": {
+      "valor": "60:0.55; 75:0.85; 85:1; 95:1.05",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    },
+    "morfologia.curva.temperatura.primordios": {
+      "valor": "8:0.4; 14:1; 18:1; 24:0.5; 28:0.1",
+      "origen": "simulado",
+      "confianza": "baja",
+      "fuentes": [],
+      "nota": "Regla simulada: valor plausible para que la morfología responda a las condiciones; no fue medido ni sale de una fuente. Reemplazar por medición."
+    }
+  }
+}

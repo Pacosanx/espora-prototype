@@ -1,0 +1,320 @@
+{
+  "checks_passed": true,
+  "method": "nearest native triangle with verified native block to root mapping; disconnected reduced component majority resolves intersection ambiguity",
+  "owner_index": "index in the existing manifest roots array",
+  "native_vertices": 315399,
+  "native_vertices_per_specimen": 45057,
+  "native_block_to_root": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "root_to_native_block": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "transient_mapping_translation_max_error": 1.52587890625e-05,
+  "transient_mapping_restored_exactly": true,
+  "reduced_vertices": 39437,
+  "reduced_triangles": 75262,
+  "vertices_per_root": [
+    8163,
+    6534,
+    6306,
+    5475,
+    4991,
+    4624,
+    3344
+  ],
+  "nearest_surface_distance_max": 1.4793483842368005e-06,
+  "nearest_surface_distance_mean": 2.8093221231031535e-08,
+  "initial_cross_owner_triangles": 133,
+  "component_majority_corrected_vertices": 23,
+  "component_corrections": [
+    {
+      "vertices": 20,
+      "root": 5,
+      "nearest_owner_counts": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        19,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 27,
+      "root": 4,
+      "nearest_owner_counts": [
+        2,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0
+      ],
+      "corrected_vertices": 2
+    },
+    {
+      "vertices": 23,
+      "root": 4,
+      "nearest_owner_counts": [
+        1,
+        0,
+        0,
+        0,
+        22,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 33,
+      "root": 3,
+      "nearest_owner_counts": [
+        0,
+        0,
+        1,
+        32,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 1713,
+      "root": 3,
+      "nearest_owner_counts": [
+        0,
+        1,
+        0,
+        1712,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 38,
+      "root": 2,
+      "nearest_owner_counts": [
+        0,
+        0,
+        37,
+        1,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 30,
+      "root": 2,
+      "nearest_owner_counts": [
+        0,
+        0,
+        28,
+        2,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 2
+    },
+    {
+      "vertices": 25,
+      "root": 2,
+      "nearest_owner_counts": [
+        0,
+        1,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 31,
+      "root": 2,
+      "nearest_owner_counts": [
+        0,
+        1,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 1858,
+      "root": 2,
+      "nearest_owner_counts": [
+        2,
+        0,
+        1856,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 2
+    },
+    {
+      "vertices": 37,
+      "root": 1,
+      "nearest_owner_counts": [
+        1,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 42,
+      "root": 1,
+      "nearest_owner_counts": [
+        1,
+        41,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 21,
+      "root": 1,
+      "nearest_owner_counts": [
+        1,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 25,
+      "root": 1,
+      "nearest_owner_counts": [
+        0,
+        24,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 1993,
+      "root": 1,
+      "nearest_owner_counts": [
+        1,
+        1990,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "corrected_vertices": 3
+    },
+    {
+      "vertices": 40,
+      "root": 0,
+      "nearest_owner_counts": [
+        39,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 34,
+      "root": 0,
+      "nearest_owner_counts": [
+        33,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    },
+    {
+      "vertices": 2295,
+      "root": 0,
+      "nearest_owner_counts": [
+        2294,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "corrected_vertices": 1
+    }
+  ],
+  "final_cross_owner_triangles": 0,
+  "final_cross_owner_splat_bindings": 0,
+  "raw_bytes": 39437,
+  "raw_sha256": "0673dfc8461bc5960a3d0ff62b7e7acd199906325e635243ae09490f8d0f5cea",
+  "compressed_bytes": 88,
+  "protected_files_unchanged": true,
+  "protected_sha256": {
+    "Espora_Sustrato_Paja_v03.blend": "5cf072b6926433f7853978ee0ce3fec0aa56e49c07d9e78681bf3f68f18e3e4b",
+    "visor\\data\\fungus-triangles.u32.gz": "6c7eb85ee5883c2087f95078a5c0e2017e2f7dbda9a340d802b68fed4c3622b0",
+    "visor\\data\\fungus-bindings.u32.gz": "71ebfd031a497f6616b2ff6e989b79edb23db7b261859e2591b5997c043900be",
+    "visor\\data\\fungus-weights.f32.gz": "238f4022646057f6a3d1c05cff5616a8632c703916106c3946ace009fe51dd80",
+    "visor\\data\\fungus-00.f32.gz": "098aa37a6b736d6fff9b51547882ccd7429667c8fc369d81e2592c5e11dddf4e",
+    "visor\\data\\fungus-01.f32.gz": "8ec2141d6bffbd7bdc2bdb74fdca68fe5d5ea86f08aa8ee3c80eaee75148a388",
+    "visor\\data\\fungus-02.f32.gz": "e03e721097d3dca742e4312eed446e2bbf07c2ae33f77a4085825e13a06f36f4",
+    "visor\\data\\fungus-03.f32.gz": "cfcc363f3784f8aeb551591dbac28d8193a0ed2e9acc76dba99684a16234da53",
+    "visor\\data\\fungus-04.f32.gz": "ec8580eea00d661db856dda91a7e4a80ec3ea5daf5d1cb4909bd37e007114ca8",
+    "visor\\data\\fungus-05.f32.gz": "5e4ad5db693ddf4eb10f826d3d4bd88f2a5048157ff48ed0a53421620e783af1",
+    "visor\\data\\fungus-06.f32.gz": "8f55c1e04cc21eca0a697aaeb69c29a2a4dc2daed56e7672837beef0a36fe897",
+    "visor\\data\\fungus-07.f32.gz": "7f7873a71ecd3672f0d2d8efdffb5fdf65a9a9e7613c696f8ed1ae2318bf584a",
+    "visor\\data\\fungus-08.f32.gz": "00f1ce9c73071500f2f291a37bc9b203b447217e6581fb147ea0b704cffb77be",
+    "visor\\data\\fungus-09.f32.gz": "487f7abf73ad148338a961b92826c12e1bfd2f9c837af03b63cbbc498cf4da56",
+    "visor\\data\\fungus-10.f32.gz": "bf2c73e385c8bf03d6a8dc587c0db12f61aff7908be8512fba0f6e5ae182d315",
+    "visor\\data\\fungus-11.f32.gz": "e767dffb6c72e7c302db42c292ec5e52d7de8c6395b76aa90233f8a14354e497"
+  }
+}

@@ -1,0 +1,4 @@
+body{background:var(--espora-color-canvas)}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--espora-color-workspace-grid) 1px,transparent 1px),linear-gradient(90deg,var(--espora-color-workspace-grid) 1px,transparent 1px);background-size:160px 160px;background-position:center;filter:blur(3px);pointer-events:none;z-index:0}
+#stage{isolation:isolate;background:transparent}
+#stage>canvas{position:relative;z-index:1}
