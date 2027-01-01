@@ -9,7 +9,7 @@
 
 ## 3D scans
 
-The six 3D scans used in the mushroom garden and the opening screen were not made by the author of Espora. They were downloaded from online 3D galleries such as Polycam, and belong to their respective creators. Their names and licenses were not recorded, so no authorship or license is claimed for them.
+The six 3D scans used in the mushroom garden and the opening screen were not made by the author of Espora. They were downloaded from online 3D galleries such as Polycam, and belong to their respective creators. Their names and licenses were not recorded, so no authorship or license is claimed for them. Any scan will be removed if its creator asks.
 
 ## Other material
 
