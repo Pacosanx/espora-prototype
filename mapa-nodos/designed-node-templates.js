@@ -73,7 +73,7 @@ export function buildDesignedTemplate(name,nodeId,variant,values={}, {fixedOnly=
   if(index!==profile.moduleIds.length)throw new Error(`Perfil incompleto: ${name}`);
   let [,,width,height,type]=geometry[profile.reference];
   if(fixedOnly){
-    const sizes={strain:[648,332],petri:[416,218],sterilization:[482,264],extraction:[709,264],nutrients:[740,280],spawn:[349,276],contamination:[396,252],primordia:[462,216],mushrooms:[324,250],substrate1:[324,322],substrate2:[335,182],substrate3:[324,250],inoculation1:[482,264],inoculation2:[296,386],humidificationSmall:[482,264],humidification:[518,308]};
+    const sizes={strain:[736,332],petri:[416,218],sterilization:[482,264],extraction:[709,264],nutrients:[740,280],spawn:[349,276],contamination:[396,252],primordia:[462,216],mushrooms:[324,250],substrate1:[324,322],substrate2:[335,182],substrate3:[324,250],inoculation1:[482,264],inoculation2:[296,386],humidificationSmall:[482,264],humidification:[518,308]};
     [width,height]=sizes[profile.reference];
      
     body=`<div class="graph-row designed-base-row" style="min-height:${height-68}px">${modules.filter(m=>profile.fixedModuleIds.includes(m.id)).map(m=>m.html).join('')}</div>`;

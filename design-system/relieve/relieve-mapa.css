@@ -70,6 +70,8 @@
 :root .node .growth-days, :root .node .spatial-marker small { font: var(--espora-relieve-t-eje); color: var(--espora-relieve-texto-tenue); }
 :root .node .spatial-marker small { color: #fafafa; background: var(--espora-relieve-pozo); border-radius: 2px; padding: 0 3px; }
 :root .node .module:not(:has(.metric)) { justify-content: flex-start; }
+:root .node .module:not(:has(.metric)) > h3 + * { margin-top: auto; }
+:root .node .module .fields { justify-content: flex-end; }
 :root .node .module .row { flex-wrap: wrap; row-gap: var(--espora-relieve-espacio-1); }
 :root .node .module .row > label { flex: 1 0 auto; min-width: 0; }
 :root .node .module .row > select,

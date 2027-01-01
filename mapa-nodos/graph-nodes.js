@@ -7,7 +7,7 @@ export const geometry = {
   nutrients: [-1746,226,740,336,'pink',620],
   substrate1: [-830,301,501,322,'pink',619],
   sterilization: [-106,226,482,264,'cyan',623],
-  strain: [-394,760,648,473,'green',626],
+  strain: [-346,760,736,473,'green',626],
   petri: [570,301,760,400,'cyan',624],
   contamination: [1514,940,571,456,'pink',625],
   extraction: [1514,226,709,570,'cyan',631],
