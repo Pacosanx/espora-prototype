@@ -1,4 +1,4 @@
-const CACHE='espora-3f37687740db',ESPERAS=[400,1000,2000,4000,8000];
+const CACHE='espora-984a02655726',ESPERAS=[400,1000,2000,4000,8000];
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('espora-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 async function pedir(request){
