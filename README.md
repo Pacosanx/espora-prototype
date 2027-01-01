@@ -19,4 +19,6 @@ This is a design prototype, not a scientific tool. Values combine the author's r
 
 Concept, research, interaction and visual design, and direction by [Pacosanx](https://github.com/Pacosanx).
 
+The 3D scans in the mushroom garden and the opening screen are not the author's own work. They come from online 3D galleries such as Polycam and belong to their creators.
+
 © 2026 Pacosanx. All rights reserved, except for the components and material listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
