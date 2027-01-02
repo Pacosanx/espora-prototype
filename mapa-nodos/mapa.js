@@ -716,6 +716,9 @@ function openPreview(button,n){
   if(preview==='extraction'){if(embeddedTimeline)emit('visualizer-open',{nodeId:n.id,module:preview});else location.href='/espora-prototype/espora/#micelio';return;}
   if(['mushrooms','substrate','primordia'].includes(preview)&&embeddedTimeline){emit('visualizer-open',{nodeId:n.id,module:preview,...(button.hasAttribute('data-opening-focus')?{openingFocus:true}:{})});return;}
   if(['substrate','mushrooms','primordia'].includes(preview)&&!embeddedTimeline){location.href=preview==='mushrooms'?'/espora-prototype/espora/#seta':'/espora-prototype/espora/#setas';return;}
+   
+   
+  if(embeddedTimeline&&(!emptyProject||/Nodo (Seta|Primordio|Fructificaci|Sustrato|Spawn|Placa de Petri)/.test(n.element.getAttribute('aria-label')||''))){emit('visualizer-open',{nodeId:n.id,module:preview});return;}
   $('detail-title').textContent=preview==='mushrooms'?`Visualizador · ${n.title}`:preview==='empty'?`Visualizador 1 · ${n.title}`:`Visualizador 2 · ${n.title}`;
   const image=button.querySelector('img');
   $('detail-content').innerHTML=preview==='empty'?`<div class="empty-dish">${img(dishImage(n.element.querySelector('[data-field$="petri-shape"]')?.value),'Placa de Petri vacía')}</div>`:image&&!image.hidden?`<img src="${escape(image.getAttribute('src'))}" alt="${escape(image.alt)}">`:`<p>${escape(cultivationAt(state.time).bulkPhase)} · ${dateLabel(state.time)}</p>`;

@@ -36,7 +36,8 @@ window.EsporaGuia={montar({hayVelo}){
  const enPanel=(f,id,fase,rotulo)=>{
   const d=f.contentDocument,el=d.getElementById(id),pestana=d.getElementById('tab-layers');if(!el)return null;
   if(!sePuedeVer(el))return sePuedeVer(pestana)?{el:pestana,f,fase,rotulo:'Open Layers',orden:['izquierda']}:null;
-  return {el,caja:el.closest('summary')||el,f,fase,rotulo,panel:true,nombre:rotulo,orden:['izquierda']};
+   
+  const fila=el.closest('summary');return {el,caja:fila||el,marca:fila&&el,f,fase,rotulo,panel:true,nombre:rotulo,orden:!fila?['izquierda']:fase?['arriba','abajo']:['abajo','arriba']};
  };
  const prendido=(vista,id)=>ventana(vista)?.contentDocument.getElementById(id)?.getAttribute('aria-pressed')==='true';
   
@@ -77,7 +78,7 @@ window.EsporaGuia={montar({hayVelo}){
    listo:b=>!!b.valor&&dextrosa()!==b.valor,firma:dextrosa,calma:1100,hecho:b=>{const cn=relacionCN();return cn&&cn!==b.cn?`C:N ratio went from ${b.cn} to ${cn}`:'Value changed';}},
   {titulo:'Look inside the dish',texto:o=>o?.fuera?'The mycelium grows in the Petri dish. Follow the green arrow to find it.':'The mycelium grows in the Petri dish. Click its viewer to open it full size.',
    lugar:alMapa('petri'),objetivo:()=>enNodo('petri','.mycelium-preview',{rotulo:'Click to open'}),listo:()=>W.getState().screen==='micelio',hecho:()=>'You are inside the dish'},
-  {titulo:'Read how it grew',texto:o=>o?.fase?'Each ring is where the edge of the mycelium was that day. Now add the direction it grew in.':'Layers draw readings over the dish. Turn on Isochrones to see how far the mycelium got each day.',
+  {titulo:'Read how it grew',texto:o=>o?.fase?'Each ring is where the edge of the mycelium was that day. Now click the eye next to Growth direction.':'Layers draw readings over the dish. Click the eye next to Isochrones to see how far the mycelium got each day.',
    lugar(){abrirDemo();W.navigate('micelio');apagar('/espora-prototype/micelio/',DE_PLACA);},objetivo:()=>W.getState().screen==='micelio'?capas('/espora-prototype/micelio/',w=>w.mycelium,DE_PLACA):null,
    listo:()=>estanLas('/espora-prototype/micelio/',DE_PLACA),firma:()=>DE_PLACA.map(([id])=>prendido('/espora-prototype/micelio/',id)).join(),calma:1800,hecho:()=>'Rings show how far, arrows show where to'},
   {titulo:'Follow it to the mushrooms',texto:o=>!o?.nodo?'Take your time here: drag to orbit, scroll to zoom and try other layers. When you are ready, go back to the map.':o.fuera?'The mushrooms grow in Substrate 3, near the right end of the map. Follow the green arrow.':'This bag of straw is where the mushrooms grow. Click its viewer to open it.',
@@ -88,7 +89,7 @@ window.EsporaGuia={montar({hayVelo}){
    lugar(){abrirDemo();W.navigate('setas');if(W.getState().time>=dia(55))W.setTime(dia(12.5));},objetivo:()=>W.getState().screen==='setas'?aLaCosecha():null,listo:()=>enRango(dia(55),1),calma:450,hecho:()=>'Ready to harvest'},
   {titulo:'Take a closer look',texto:o=>o?.tiempo?'The mushrooms are only there at the end of the cultivation. Drag the handle back to Day 56.':o?.fase?'You picked one. Analyze it to open that mushroom on its own.':'Each mushroom can be studied separately. Click any of them on the bag.',
    lugar(){abrirDemo();W.navigate('setas');if(!hayCosecha())W.setTime(cosecha);},objetivo:enSetas,listo:()=>W.getState().screen==='seta',hecho:()=>'One mushroom, on its own'},
-  {titulo:'See inside the mushroom',texto:o=>o?.tiempo?'The mushroom is only there at the end of the cultivation. Drag the handle back to Day 56.':o?.fase?'That is the cap and stem, cut in half. Now turn on Spore dispersal to see where the spores fall.':'Here too, layers show what you cannot see from outside. Turn on Section to cut it open.',
+  {titulo:'See inside the mushroom',texto:o=>o?.tiempo?'The mushroom is only there at the end of the cultivation. Drag the handle back to Day 56.':o?.fase?'That is the cap and stem, cut in half. Now click the eye next to Spore dispersal to see where the spores fall.':'Here too, layers show what you cannot see from outside. Click the eye next to Section to cut it open.',
    lugar(){abrirDemo();W.navigate('seta');if(!hayCosecha())W.setTime(cosecha);apagar('/espora-prototype/mushroom.html',DE_SETA);},objetivo:()=>W.getState().screen!=='seta'?null:hayCosecha()?capas('/espora-prototype/mushroom.html',w=>w.espora,DE_SETA):aLaCosecha(),
    listo:()=>estanLas('/espora-prototype/mushroom.html',DE_SETA),firma:()=>DE_SETA.map(([id])=>prendido('/espora-prototype/mushroom.html',id)).join(),calma:2200,hecho:()=>'From the dish to the spores'},
  ];
@@ -116,7 +117,7 @@ window.EsporaGuia={montar({hayVelo}){
  document.querySelector('.app-header .close').before(reabrir);
 
   
- let objetivo=null,lejosDelPaso=false;
+ let objetivo=null,ultimo=null,lejosDelPaso=false;
  function pintar(){
   const {screen,project}=W.getState(),biblioteca=screen==='projects';
   reabrir.hidden=biblioteca||project!=='demo'||activa;
@@ -126,11 +127,13 @@ window.EsporaGuia={montar({hayVelo}){
   tarjeta.hidden=!activa||document.body.classList.contains('is-opening')||(saludo&&!(biblioteca&&bienvenida&&vista==='garden'));
   if(tarjeta.hidden){soltar();return;}
   const fin=paso===ULTIMO,p=saludo?SALUDO:fin?CIERRE:PASOS[paso],conFoco=tarjeta.contains(document.activeElement)||document.activeElement===senal;
-  lejosDelPaso=!saludo&&!fin&&!objetivo&&!pasando&&!cargando();
+   
+  const logrado=!saludo&&!fin&&!objetivo&&p.listo(base);if(objetivo)ultimo={paso,objetivo};
+  lejosDelPaso=!saludo&&!fin&&!objetivo&&!logrado&&!pasando&&!cargando();
   tarjeta.toggleAttribute('data-espera',lejosDelPaso);
   poner(q('.demo-step'),saludo?'Interactive prototype':fin?'Guide complete':`Step ${paso+1} of ${ULTIMO}`+(lejosDelPaso?' · waiting':''));
   poner(q('h2'),p.titulo);
-  poner(q('.demo-text'),lejosDelPaso?'Look around as long as you want. The guide continues from here when you come back.':typeof p.texto==='function'?p.texto(objetivo):p.texto);
+  poner(q('.demo-text'),lejosDelPaso?'Look around as long as you want. The guide continues from here when you come back.':typeof p.texto==='function'?p.texto(objetivo||(ultimo?.paso===paso&&(logrado||pasando)?ultimo.objetivo:null)):p.texto);
   poner(q('.demo-hecho'),lejosDelPaso?'':hecho);q('.demo-hecho').hidden=lejosDelPaso||!hecho;
   q('[data-guide=exit]').hidden=saludo||fin;q('[data-guide=look]').hidden=!saludo;
   q('[data-guide=back]').hidden=saludo||paso===0||lejosDelPaso;
@@ -211,8 +214,8 @@ window.EsporaGuia={montar({hayVelo}){
    return {r:caja,senal:caja};
   }
   rotular(o.lejos?'Scroll here to zoom in':o.rotulo,'clic');senal.setAttribute('aria-label',o.lejos?`Zoom in on ${o.nombre}`:o.rotulo+(o.nombre?': '+o.nombre:''));
-  ubicar(esquinas,inflar(r0,5));
-  return {r:r0,senal:acomodarSenal(inflar(r0,5),cajaTarjeta(),o.orden||(r0.h>120?['arriba','derecha','izquierda','abajo']:['abajo','arriba','derecha','izquierda']))};
+  const rm=o.marca?rectDe(o.marca,o.f):r0;ubicar(esquinas,inflar(rm,5));
+  return {r:r0,senal:acomodarSenal(inflar(rm,5),cajaTarjeta(),o.orden||(r0.h>120?['arriba','derecha','izquierda','abajo']:['abajo','arriba','derecha','izquierda']))};
  }
   
  const enPista=t=>{const e=$('time'),p=rectDe(document.querySelector('.time-track')),a=+e.min,b=+e.max;return p.x+tope((t-a)/(b-a),0,1)*p.w;};
